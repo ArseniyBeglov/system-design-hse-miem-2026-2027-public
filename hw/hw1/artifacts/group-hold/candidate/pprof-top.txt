@@ -1,0 +1,38 @@
+File: soldout
+Build ID: 2a329a876c23d784224b525ae59b01c03ce7a726
+Type: cpu
+Time: 2026-12-15 14:34:31 MSK
+Duration: 20s, Total samples = 1.33s ( 6.65%)
+Showing nodes accounting for 0.87s, 65.41% of 1.33s total
+Showing top 30 nodes out of 471
+      flat  flat%   sum%        cum   cum%
+     0.34s 25.56% 25.56%      0.34s 25.56%  internal/runtime/syscall/linux.Syscall6
+     0.19s 14.29% 39.85%      0.19s 14.29%  runtime.futex
+     0.04s  3.01% 42.86%      0.04s  3.01%  runtime.nanotime
+     0.03s  2.26% 45.11%      0.03s  2.26%  runtime.memclrNoHeapPointers
+     0.02s  1.50% 46.62%      0.02s  1.50%  runtime.write1
+     0.01s  0.75% 47.37%      0.02s  1.50%  context.(*afterFuncCtx).cancel
+     0.01s  0.75% 48.12%      0.01s  0.75%  context.parentCancelCtx
+     0.01s  0.75% 48.87%      0.01s  0.75%  context.removeChild
+     0.01s  0.75% 49.62%      0.02s  1.50%  encoding/json/v2.makeStructArshaler.func2
+     0.01s  0.75% 50.38%      0.01s  0.75%  fmt.(*pp).fmtInteger
+     0.01s  0.75% 51.13%      0.01s  0.75%  github.com/google/uuid.Parse
+     0.01s  0.75% 51.88%      0.21s 15.79%  github.com/jackc/pgx/v5.(*Conn).Query
+     0.01s  0.75% 52.63%      0.08s  6.02%  github.com/jackc/pgx/v5.(*Conn).execSimpleProtocol
+     0.01s  0.75% 53.38%      0.02s  1.50%  github.com/jackc/pgx/v5/multitracer.(*Tracer).TraceAcquireEnd
+     0.01s  0.75% 54.14%      0.01s  0.75%  github.com/jackc/pgx/v5/multitracer.(*Tracer).TraceRelease
+     0.01s  0.75% 54.89%      0.10s  7.52%  github.com/jackc/pgx/v5/pgconn.(*PgConn).receiveMessage
+     0.01s  0.75% 55.64%      0.03s  2.26%  github.com/jackc/pgx/v5/pgtype.(*encodePlanArrayCodecBinary).Encode
+     0.01s  0.75% 56.39%      0.01s  0.75%  github.com/jackc/pgx/v5/pgtype.TryWrapBuiltinTypeEncodePlan
+     0.01s  0.75% 57.14%      0.01s  0.75%  github.com/jackc/pgx/v5/pgtype.encodePlanUUIDCodecBinaryUUIDValuer.Encode
+     0.01s  0.75% 57.89%      0.01s  0.75%  github.com/jackc/pgx/v5/pgtype.isNilDriverValuer
+     0.01s  0.75% 58.65%      0.01s  0.75%  github.com/jackc/pgx/v5/pgxpool.NewWithConfig.func2
+     0.01s  0.75% 59.40%      0.04s  3.01%  github.com/nikolaysavelev/soldout/internal/booking/adapters/pg.(*queries).GetHoldsForUpdate
+     0.01s  0.75% 60.15%      0.04s  3.01%  github.com/nikolaysavelev/soldout/internal/booking/app.(*Service).payOrder.func1
+     0.01s  0.75% 60.90%      0.10s  7.52%  github.com/nikolaysavelev/soldout/internal/platform/db.(*Pool).Exec
+     0.01s  0.75% 61.65%      0.01s  0.75%  github.com/prometheus/client_golang/prometheus.(*histogramCounts).observe
+     0.01s  0.75% 62.41%      0.02s  1.50%  github.com/valkey-io/valkey-go.syncRead
+     0.01s  0.75% 63.16%      0.01s  0.75%  go.opentelemetry.io/otel/exporters/otlp/otlptrace/internal/tracetransform.KeyValues
+     0.01s  0.75% 63.91%      0.07s  5.26%  go.opentelemetry.io/otel/sdk/trace.(*recordingSpan).End
+     0.01s  0.75% 64.66%      0.01s  0.75%  go.opentelemetry.io/otel/sdk/trace.(*recordingSpan).SetStatus
+     0.01s  0.75% 65.41%      0.01s  0.75%  go.opentelemetry.io/otel/semconv/v1.40.0/dbconv.ClientOperationDuration.RecordSet

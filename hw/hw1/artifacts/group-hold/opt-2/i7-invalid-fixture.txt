@@ -1,0 +1,13 @@
+BEGIN
+ count
+-------
+     0
+(1 row)
+
+UPDATE 1
+ count
+-------
+     1
+(1 row)
+
+ROLLBACK

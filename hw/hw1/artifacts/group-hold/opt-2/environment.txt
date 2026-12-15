@@ -1,0 +1,23 @@
+step=opt-2
+sha=a6c45f22fdd69d927b75698ba23523806a5c1494
+date=2026-12-15T11:02:09Z
+mode=lite; seed=4000/event; overlays=-f compose/lesson-02.yml -f compose/lesson-04.yml -f compose/lite.yml
+scenario=12 iterations/s, 90s; control=30 VU, 15s + ramps
+scenario_blob=456d26ac02cb3bfc612bd5ba1705469e7f5b5b1f
+docker=29.7.2
+Docker Compose version v5.5.1
+go version go1.27.5 darwin/arm64
+cpus=15 memory_bytes=8318844928
+mailgw
+valkey
+postgres
+pgbouncer
+soldout
+notifier
+tempo
+otel-collector
+start_epoch=1797332530
+end_epoch=1797332621
+control_rc=0
+load_rc=0
+trace_id=1456e5cd45e1231ad19ac10066129afc

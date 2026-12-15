@@ -1,0 +1,24 @@
+                                                                          QUERY PLAN
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=194.51..197.01 rows=1000 width=48) (actual time=0.348..0.381 rows=1000 loops=1)
+   Sort Key: s.id
+   Sort Method: quicksort  Memory: 87kB
+   Buffers: shared hit=18
+   ->  Nested Loop  (cost=32.04..144.69 rows=1000 width=48) (actual time=0.064..0.220 rows=1000 loops=1)
+         Buffers: shared hit=15
+         ->  Seq Scan on sectors sec  (cost=0.00..1.15 rows=1 width=32) (actual time=0.010..0.011 rows=1 loops=1)
+               Filter: (id = '30000000-0000-4000-8000-0000000003e9'::uuid)
+               Rows Removed by Filter: 11
+               Buffers: shared hit=1
+         ->  Bitmap Heap Scan on seats s  (cost=32.04..133.53 rows=1000 width=32) (actual time=0.052..0.123 rows=1000 loops=1)
+               Recheck Cond: (sector_id = '30000000-0000-4000-8000-0000000003e9'::uuid)
+               Heap Blocks: exact=8
+               Buffers: shared hit=14
+               ->  Bitmap Index Scan on seats_sector_id_row_no_seat_no_key  (cost=0.00..31.79 rows=1000 width=0) (actual time=0.040..0.040 rows=1000 loops=1)
+                     Index Cond: (sector_id = '30000000-0000-4000-8000-0000000003e9'::uuid)
+                     Buffers: shared hit=6
+ Planning:
+   Buffers: shared hit=157
+ Planning Time: 0.538 ms
+ Execution Time: 0.465 ms
+(21 rows)

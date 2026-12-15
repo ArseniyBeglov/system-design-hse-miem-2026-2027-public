@@ -1,0 +1,363 @@
+ Container hw1-v3-codex-k6-run-7c38aebcbfcb Creating
+ Container hw1-v3-codex-k6-run-7c38aebcbfcb Created
+
+         /\      Grafana   /‾‾/
+    /\  /  \     |\  __   /  /
+   /  \/    \    | |/ /  /   ‾‾\
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/
+
+     execution: local
+        script: /scripts/group-hold.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 100 max VUs, 2m0s max duration (incl. graceful stop):
+              * groups: 12.00 iterations/s for 1m30s (maxVUs: 30-100, gracefulStop: 30s)
+
+
+running (0m01.0s), 003/030 VUs, 9 complete and 0 interrupted iterations
+groups   [   1% ] 003/030 VUs  0m01.0s/1m30s  12.00 iters/s
+
+running (0m02.0s), 003/030 VUs, 21 complete and 0 interrupted iterations
+groups   [   2% ] 003/030 VUs  0m02.0s/1m30s  12.00 iters/s
+
+running (0m03.0s), 003/030 VUs, 33 complete and 0 interrupted iterations
+groups   [   3% ] 003/030 VUs  0m03.0s/1m30s  12.00 iters/s
+
+running (0m04.0s), 003/030 VUs, 45 complete and 0 interrupted iterations
+groups   [   4% ] 003/030 VUs  0m04.0s/1m30s  12.00 iters/s
+
+running (0m05.0s), 003/030 VUs, 57 complete and 0 interrupted iterations
+groups   [   6% ] 003/030 VUs  0m05.0s/1m30s  12.00 iters/s
+
+running (0m06.0s), 003/030 VUs, 69 complete and 0 interrupted iterations
+groups   [   7% ] 003/030 VUs  0m06.0s/1m30s  12.00 iters/s
+
+running (0m07.0s), 003/030 VUs, 81 complete and 0 interrupted iterations
+groups   [   8% ] 003/030 VUs  0m07.0s/1m30s  12.00 iters/s
+
+running (0m08.0s), 003/030 VUs, 93 complete and 0 interrupted iterations
+groups   [   9% ] 003/030 VUs  0m08.0s/1m30s  12.00 iters/s
+
+running (0m09.0s), 003/030 VUs, 105 complete and 0 interrupted iterations
+groups   [  10% ] 003/030 VUs  0m09.0s/1m30s  12.00 iters/s
+
+running (0m10.0s), 003/030 VUs, 117 complete and 0 interrupted iterations
+groups   [  11% ] 003/030 VUs  0m10.0s/1m30s  12.00 iters/s
+
+running (0m11.0s), 003/030 VUs, 129 complete and 0 interrupted iterations
+groups   [  12% ] 003/030 VUs  0m11.0s/1m30s  12.00 iters/s
+
+running (0m12.0s), 003/030 VUs, 141 complete and 0 interrupted iterations
+groups   [  13% ] 003/030 VUs  0m12.0s/1m30s  12.00 iters/s
+
+running (0m13.0s), 003/030 VUs, 153 complete and 0 interrupted iterations
+groups   [  14% ] 003/030 VUs  0m13.0s/1m30s  12.00 iters/s
+
+running (0m14.0s), 003/030 VUs, 165 complete and 0 interrupted iterations
+groups   [  16% ] 003/030 VUs  0m14.0s/1m30s  12.00 iters/s
+
+running (0m15.0s), 003/030 VUs, 177 complete and 0 interrupted iterations
+groups   [  17% ] 003/030 VUs  0m15.0s/1m30s  12.00 iters/s
+
+running (0m16.0s), 003/030 VUs, 189 complete and 0 interrupted iterations
+groups   [  18% ] 003/030 VUs  0m16.0s/1m30s  12.00 iters/s
+
+running (0m17.0s), 003/030 VUs, 201 complete and 0 interrupted iterations
+groups   [  19% ] 003/030 VUs  0m17.0s/1m30s  12.00 iters/s
+
+running (0m18.0s), 003/030 VUs, 213 complete and 0 interrupted iterations
+groups   [  20% ] 003/030 VUs  0m18.0s/1m30s  12.00 iters/s
+
+running (0m19.0s), 003/030 VUs, 225 complete and 0 interrupted iterations
+groups   [  21% ] 003/030 VUs  0m19.0s/1m30s  12.00 iters/s
+
+running (0m20.0s), 003/030 VUs, 237 complete and 0 interrupted iterations
+groups   [  22% ] 003/030 VUs  0m20.0s/1m30s  12.00 iters/s
+
+running (0m21.0s), 003/030 VUs, 249 complete and 0 interrupted iterations
+groups   [  23% ] 003/030 VUs  0m21.0s/1m30s  12.00 iters/s
+
+running (0m22.0s), 003/030 VUs, 261 complete and 0 interrupted iterations
+groups   [  24% ] 003/030 VUs  0m22.0s/1m30s  12.00 iters/s
+
+running (0m23.0s), 003/030 VUs, 273 complete and 0 interrupted iterations
+groups   [  26% ] 003/030 VUs  0m23.0s/1m30s  12.00 iters/s
+
+running (0m24.0s), 003/030 VUs, 285 complete and 0 interrupted iterations
+groups   [  27% ] 003/030 VUs  0m24.0s/1m30s  12.00 iters/s
+
+running (0m25.0s), 003/030 VUs, 297 complete and 0 interrupted iterations
+groups   [  28% ] 003/030 VUs  0m25.0s/1m30s  12.00 iters/s
+
+running (0m26.0s), 003/030 VUs, 309 complete and 0 interrupted iterations
+groups   [  29% ] 003/030 VUs  0m26.0s/1m30s  12.00 iters/s
+
+running (0m27.0s), 003/030 VUs, 321 complete and 0 interrupted iterations
+groups   [  30% ] 003/030 VUs  0m27.0s/1m30s  12.00 iters/s
+
+running (0m28.0s), 003/030 VUs, 333 complete and 0 interrupted iterations
+groups   [  31% ] 003/030 VUs  0m28.0s/1m30s  12.00 iters/s
+
+running (0m29.0s), 003/030 VUs, 345 complete and 0 interrupted iterations
+groups   [  32% ] 003/030 VUs  0m29.0s/1m30s  12.00 iters/s
+
+running (0m30.0s), 003/030 VUs, 357 complete and 0 interrupted iterations
+groups   [  33% ] 003/030 VUs  0m30.0s/1m30s  12.00 iters/s
+
+running (0m31.0s), 003/030 VUs, 369 complete and 0 interrupted iterations
+groups   [  34% ] 003/030 VUs  0m31.0s/1m30s  12.00 iters/s
+
+running (0m32.0s), 003/030 VUs, 381 complete and 0 interrupted iterations
+groups   [  36% ] 003/030 VUs  0m32.0s/1m30s  12.00 iters/s
+
+running (0m33.0s), 003/030 VUs, 393 complete and 0 interrupted iterations
+groups   [  37% ] 003/030 VUs  0m33.0s/1m30s  12.00 iters/s
+
+running (0m34.0s), 003/030 VUs, 405 complete and 0 interrupted iterations
+groups   [  38% ] 003/030 VUs  0m34.0s/1m30s  12.00 iters/s
+
+running (0m35.0s), 003/030 VUs, 417 complete and 0 interrupted iterations
+groups   [  39% ] 003/030 VUs  0m35.0s/1m30s  12.00 iters/s
+
+running (0m36.0s), 003/030 VUs, 429 complete and 0 interrupted iterations
+groups   [  40% ] 003/030 VUs  0m36.0s/1m30s  12.00 iters/s
+
+running (0m37.0s), 003/030 VUs, 441 complete and 0 interrupted iterations
+groups   [  41% ] 003/030 VUs  0m37.0s/1m30s  12.00 iters/s
+
+running (0m38.0s), 003/030 VUs, 453 complete and 0 interrupted iterations
+groups   [  42% ] 003/030 VUs  0m38.0s/1m30s  12.00 iters/s
+
+running (0m39.0s), 003/030 VUs, 465 complete and 0 interrupted iterations
+groups   [  43% ] 003/030 VUs  0m39.0s/1m30s  12.00 iters/s
+
+running (0m40.0s), 003/030 VUs, 477 complete and 0 interrupted iterations
+groups   [  44% ] 003/030 VUs  0m40.0s/1m30s  12.00 iters/s
+
+running (0m41.0s), 003/030 VUs, 489 complete and 0 interrupted iterations
+groups   [  46% ] 003/030 VUs  0m41.0s/1m30s  12.00 iters/s
+
+running (0m42.0s), 003/030 VUs, 501 complete and 0 interrupted iterations
+groups   [  47% ] 003/030 VUs  0m42.0s/1m30s  12.00 iters/s
+
+running (0m43.0s), 003/030 VUs, 513 complete and 0 interrupted iterations
+groups   [  48% ] 003/030 VUs  0m43.0s/1m30s  12.00 iters/s
+
+running (0m44.0s), 003/030 VUs, 525 complete and 0 interrupted iterations
+groups   [  49% ] 003/030 VUs  0m44.0s/1m30s  12.00 iters/s
+
+running (0m45.0s), 003/030 VUs, 537 complete and 0 interrupted iterations
+groups   [  50% ] 003/030 VUs  0m45.0s/1m30s  12.00 iters/s
+
+running (0m46.0s), 003/030 VUs, 549 complete and 0 interrupted iterations
+groups   [  51% ] 003/030 VUs  0m46.0s/1m30s  12.00 iters/s
+
+running (0m47.0s), 003/030 VUs, 561 complete and 0 interrupted iterations
+groups   [  52% ] 003/030 VUs  0m47.0s/1m30s  12.00 iters/s
+
+running (0m48.0s), 003/030 VUs, 573 complete and 0 interrupted iterations
+groups   [  53% ] 003/030 VUs  0m48.0s/1m30s  12.00 iters/s
+
+running (0m49.0s), 003/030 VUs, 585 complete and 0 interrupted iterations
+groups   [  54% ] 003/030 VUs  0m49.0s/1m30s  12.00 iters/s
+
+running (0m50.0s), 003/030 VUs, 597 complete and 0 interrupted iterations
+groups   [  56% ] 003/030 VUs  0m50.0s/1m30s  12.00 iters/s
+
+running (0m51.0s), 003/030 VUs, 609 complete and 0 interrupted iterations
+groups   [  57% ] 003/030 VUs  0m51.0s/1m30s  12.00 iters/s
+
+running (0m52.0s), 003/030 VUs, 621 complete and 0 interrupted iterations
+groups   [  58% ] 003/030 VUs  0m52.0s/1m30s  12.00 iters/s
+
+running (0m53.0s), 003/030 VUs, 633 complete and 0 interrupted iterations
+groups   [  59% ] 003/030 VUs  0m53.0s/1m30s  12.00 iters/s
+
+running (0m54.0s), 003/030 VUs, 645 complete and 0 interrupted iterations
+groups   [  60% ] 003/030 VUs  0m54.0s/1m30s  12.00 iters/s
+
+running (0m55.0s), 003/030 VUs, 657 complete and 0 interrupted iterations
+groups   [  61% ] 004/030 VUs  0m55.0s/1m30s  12.00 iters/s
+
+running (0m56.0s), 003/030 VUs, 669 complete and 0 interrupted iterations
+groups   [  62% ] 003/030 VUs  0m56.0s/1m30s  12.00 iters/s
+
+running (0m57.0s), 003/030 VUs, 681 complete and 0 interrupted iterations
+groups   [  63% ] 003/030 VUs  0m57.0s/1m30s  12.00 iters/s
+
+running (0m58.0s), 003/030 VUs, 693 complete and 0 interrupted iterations
+groups   [  64% ] 003/030 VUs  0m58.0s/1m30s  12.00 iters/s
+
+running (0m59.0s), 003/030 VUs, 705 complete and 0 interrupted iterations
+groups   [  66% ] 003/030 VUs  0m59.0s/1m30s  12.00 iters/s
+
+running (1m00.0s), 003/030 VUs, 717 complete and 0 interrupted iterations
+groups   [  67% ] 003/030 VUs  1m00.0s/1m30s  12.00 iters/s
+
+running (1m01.0s), 003/030 VUs, 729 complete and 0 interrupted iterations
+groups   [  68% ] 003/030 VUs  1m01.0s/1m30s  12.00 iters/s
+
+running (1m02.0s), 003/030 VUs, 741 complete and 0 interrupted iterations
+groups   [  69% ] 003/030 VUs  1m02.0s/1m30s  12.00 iters/s
+
+running (1m03.0s), 003/030 VUs, 753 complete and 0 interrupted iterations
+groups   [  70% ] 003/030 VUs  1m03.0s/1m30s  12.00 iters/s
+
+running (1m04.0s), 003/030 VUs, 765 complete and 0 interrupted iterations
+groups   [  71% ] 003/030 VUs  1m04.0s/1m30s  12.00 iters/s
+
+running (1m05.0s), 003/030 VUs, 777 complete and 0 interrupted iterations
+groups   [  72% ] 003/030 VUs  1m05.0s/1m30s  12.00 iters/s
+
+running (1m06.0s), 003/030 VUs, 789 complete and 0 interrupted iterations
+groups   [  73% ] 003/030 VUs  1m06.0s/1m30s  12.00 iters/s
+
+running (1m07.0s), 003/030 VUs, 801 complete and 0 interrupted iterations
+groups   [  74% ] 003/030 VUs  1m07.0s/1m30s  12.00 iters/s
+
+running (1m08.0s), 003/030 VUs, 813 complete and 0 interrupted iterations
+groups   [  76% ] 003/030 VUs  1m08.0s/1m30s  12.00 iters/s
+
+running (1m09.0s), 003/030 VUs, 825 complete and 0 interrupted iterations
+groups   [  77% ] 003/030 VUs  1m09.0s/1m30s  12.00 iters/s
+
+running (1m10.0s), 003/030 VUs, 837 complete and 0 interrupted iterations
+groups   [  78% ] 003/030 VUs  1m10.0s/1m30s  12.00 iters/s
+
+running (1m11.0s), 003/030 VUs, 849 complete and 0 interrupted iterations
+groups   [  79% ] 003/030 VUs  1m11.0s/1m30s  12.00 iters/s
+
+running (1m12.0s), 003/030 VUs, 861 complete and 0 interrupted iterations
+groups   [  80% ] 003/030 VUs  1m12.0s/1m30s  12.00 iters/s
+
+running (1m13.0s), 004/030 VUs, 873 complete and 0 interrupted iterations
+groups   [  81% ] 004/030 VUs  1m13.0s/1m30s  12.00 iters/s
+
+running (1m14.0s), 003/030 VUs, 885 complete and 0 interrupted iterations
+groups   [  82% ] 003/030 VUs  1m14.0s/1m30s  12.00 iters/s
+
+running (1m15.0s), 004/030 VUs, 897 complete and 0 interrupted iterations
+groups   [  83% ] 004/030 VUs  1m15.0s/1m30s  12.00 iters/s
+
+running (1m16.0s), 003/030 VUs, 909 complete and 0 interrupted iterations
+groups   [  84% ] 003/030 VUs  1m16.0s/1m30s  12.00 iters/s
+
+running (1m17.0s), 003/030 VUs, 921 complete and 0 interrupted iterations
+groups   [  86% ] 003/030 VUs  1m17.0s/1m30s  12.00 iters/s
+
+running (1m18.0s), 004/030 VUs, 933 complete and 0 interrupted iterations
+groups   [  87% ] 004/030 VUs  1m18.0s/1m30s  12.00 iters/s
+
+running (1m19.0s), 003/030 VUs, 945 complete and 0 interrupted iterations
+groups   [  88% ] 003/030 VUs  1m19.0s/1m30s  12.00 iters/s
+
+running (1m20.0s), 003/030 VUs, 957 complete and 0 interrupted iterations
+groups   [  89% ] 003/030 VUs  1m20.0s/1m30s  12.00 iters/s
+
+running (1m21.0s), 003/030 VUs, 969 complete and 0 interrupted iterations
+groups   [  90% ] 003/030 VUs  1m21.0s/1m30s  12.00 iters/s
+
+running (1m22.0s), 003/030 VUs, 981 complete and 0 interrupted iterations
+groups   [  91% ] 003/030 VUs  1m22.0s/1m30s  12.00 iters/s
+
+running (1m23.0s), 003/030 VUs, 993 complete and 0 interrupted iterations
+groups   [  92% ] 003/030 VUs  1m23.0s/1m30s  12.00 iters/s
+
+running (1m24.0s), 003/030 VUs, 1005 complete and 0 interrupted iterations
+groups   [  93% ] 003/030 VUs  1m24.0s/1m30s  12.00 iters/s
+
+running (1m25.0s), 003/030 VUs, 1017 complete and 0 interrupted iterations
+groups   [  94% ] 003/030 VUs  1m25.0s/1m30s  12.00 iters/s
+
+running (1m26.0s), 003/030 VUs, 1029 complete and 0 interrupted iterations
+groups   [  96% ] 003/030 VUs  1m26.0s/1m30s  12.00 iters/s
+
+running (1m27.0s), 003/030 VUs, 1041 complete and 0 interrupted iterations
+groups   [  97% ] 003/030 VUs  1m27.0s/1m30s  12.00 iters/s
+
+running (1m28.0s), 003/030 VUs, 1053 complete and 0 interrupted iterations
+groups   [  98% ] 003/030 VUs  1m28.0s/1m30s  12.00 iters/s
+
+running (1m29.0s), 003/030 VUs, 1065 complete and 0 interrupted iterations
+groups   [  99% ] 003/030 VUs  1m29.0s/1m30s  12.00 iters/s
+
+running (1m30.0s), 003/030 VUs, 1077 complete and 0 interrupted iterations
+groups   [ 100% ] 003/030 VUs  1m30.0s/1m30s  12.00 iters/s
+
+
+  █ THRESHOLDS
+
+    dropped_iterations
+    ✓ 'count==0' count=0
+
+    group_success_ms
+    ✓ 'p(99)<300' p(99)=4.56ms
+
+    http_req_duration{name:group}
+    ✓ 'p(99)<300' p(99)=4.56ms
+
+    http_req_duration{name:order}
+    ✓ 'p(99)<500' p(99)=4.18ms
+
+    http_req_duration{name:pay}
+    ✓ 'p(99)<1000' p(99)=315.59ms
+
+    http_req_duration{name:queue_join}
+    ✓ 'p(99)<100' p(99)=2.66ms
+
+    http_req_duration{name:tickets}
+    ✓ 'p(99)<500' p(99)=1.77ms
+
+    purchase_success
+    ✓ 'rate>=0.95' rate=100.00%
+
+    server_errors
+    ✓ 'count==0' count=0
+
+    unexpected_responses
+    ✓ 'count==0' count=0
+
+
+  █ TOTAL RESULTS
+
+    checks_total.......: 2162    23.941603/s
+    checks_succeeded...: 100.00% 2162 out of 2162
+    checks_failed......: 0.00%   0 out of 2162
+
+    ✓ состав группы
+    ✓ билеты на удержанные места
+
+    CUSTOM
+    group_success_ms...............: avg=2.86ms   p(50)=2.77ms   p(95)=3.91ms   p(99)=4.56ms   max=7.45ms
+    purchase_success...............: 100.00% 1081 out of 1081
+    server_errors..................: 0       0/s
+    unexpected_responses...........: 0       0/s
+
+    HTTP
+    http_req_duration..............: avg=63.05ms  p(50)=2.04ms   p(95)=309.63ms p(99)=313.37ms max=318.63ms
+      { expected_response:true }...: avg=63.05ms  p(50)=2.04ms   p(95)=309.63ms p(99)=313.37ms max=318.63ms
+      { name:group }...............: avg=2.86ms   p(50)=2.77ms   p(95)=3.91ms   p(99)=4.56ms   max=7.45ms
+      { name:order }...............: avg=2.19ms   p(50)=2.07ms   p(95)=3.37ms   p(99)=4.18ms   max=5.18ms
+      { name:pay }.................: avg=308.14ms p(50)=307.54ms p(95)=313.37ms p(99)=315.59ms max=318.63ms
+      { name:queue_join }..........: avg=1.22ms   p(50)=1.16ms   p(95)=1.87ms   p(99)=2.66ms   max=3.79ms
+      { name:tickets }.............: avg=841.03µs p(50)=783.54µs p(95)=1.36ms   p(99)=1.77ms   max=2.94ms
+    http_req_failed................: 0.00%   0 out of 5405
+    http_reqs......................: 5405    59.854008/s
+
+    EXECUTION
+    dropped_iterations.............: 0       0/s
+    iteration_duration.............: avg=315.95ms p(50)=315.42ms p(95)=321.8ms  p(99)=324.97ms max=329.95ms
+    iterations.....................: 1081    11.970802/s
+    vus............................: 3       min=3            max=4
+    vus_max........................: 30      min=30           max=30
+
+    NETWORK
+    data_received..................: 3.1 MB  34 kB/s
+    data_sent......................: 1.4 MB  16 kB/s
+
+
+
+
+running (1m30.3s), 000/030 VUs, 1081 complete and 0 interrupted iterations
+groups ✓ [ 100% ] 000/030 VUs  1m30s  12.00 iters/s

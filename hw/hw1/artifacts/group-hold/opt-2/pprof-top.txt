@@ -1,0 +1,38 @@
+File: soldout
+Build ID: 5524e8758e7a737dcf24543677b7296483aea542
+Type: cpu
+Time: 2026-12-15 14:02:20 MSK
+Duration: 20s, Total samples = 1.38s ( 6.90%)
+Showing nodes accounting for 0.97s, 70.29% of 1.38s total
+Showing top 30 nodes out of 441
+      flat  flat%   sum%        cum   cum%
+     0.42s 30.43% 30.43%      0.42s 30.43%  internal/runtime/syscall/linux.Syscall6
+     0.20s 14.49% 44.93%      0.20s 14.49%  runtime.futex
+     0.03s  2.17% 47.10%      0.03s  2.17%  runtime.memmove
+     0.03s  2.17% 49.28%      0.03s  2.17%  runtime.nanotime (inline)
+     0.02s  1.45% 50.72%      0.02s  1.45%  context.value
+     0.02s  1.45% 52.17%      0.13s  9.42%  github.com/jackc/pgx/v5/pgproto3.(*chunkReader).Next
+     0.02s  1.45% 53.62%      0.02s  1.45%  runtime.pageIndexOf
+     0.01s  0.72% 54.35%      0.02s  1.45%  context.(*afterFuncCtx).cancel
+     0.01s  0.72% 55.07%      0.01s  0.72%  context.(*valueCtx).Done
+     0.01s  0.72% 55.80%      0.03s  2.17%  context.(*valueCtx).Value
+     0.01s  0.72% 56.52%      0.01s  0.72%  encoding/json/jsontext.Token.appendString
+     0.01s  0.72% 57.25%      0.01s  0.72%  fmt.(*buffer).writeString (inline)
+     0.01s  0.72% 57.97%      0.01s  0.72%  fmt.(*pp).fmtString
+     0.01s  0.72% 58.70%      0.04s  2.90%  github.com/exaring/otelpgx.(*Tracer).TraceAcquireEnd
+     0.01s  0.72% 59.42%      0.03s  2.17%  github.com/exaring/otelpgx.(*Tracer).TraceAcquireStart
+     0.01s  0.72% 60.14%      0.01s  0.72%  github.com/go-chi/chi/v5/middleware.realIP
+     0.01s  0.72% 60.87%      0.24s 17.39%  github.com/jackc/pgx/v5.(*Conn).Query
+     0.01s  0.72% 61.59%      0.01s  0.72%  github.com/jackc/pgx/v5/pgtype.(*Map).planScan
+     0.01s  0.72% 62.32%      0.01s  0.72%  github.com/jackc/pgx/v5/pgtype.(*wrapByte16EncodePlan).Encode
+     0.01s  0.72% 63.04%      0.01s  0.72%  github.com/jackc/pgx/v5/pgtype.(*wrapSliceEncodeReflectPlan).Encode
+     0.01s  0.72% 63.77%      0.02s  1.45%  github.com/jackc/puddle/v2.nanotime
+     0.01s  0.72% 64.49%      0.26s 18.84%  github.com/nikolaysavelev/soldout/internal/booking/app.(*Service).PayOrder
+     0.01s  0.72% 65.22%      0.12s  8.70%  github.com/nikolaysavelev/soldout/internal/catalog/adapters/pg.(*Repo).ApplySeatState.func1
+     0.01s  0.72% 65.94%      0.01s  0.72%  github.com/nikolaysavelev/soldout/internal/platform/db.(*poolRows).Scan
+     0.01s  0.72% 66.67%      0.05s  3.62%  github.com/nikolaysavelev/soldout/internal/platform/db.otelTracer.TraceQueryStart
+     0.01s  0.72% 67.39%      0.02s  1.45%  github.com/nikolaysavelev/soldout/internal/platform/httpx.JSON
+     0.01s  0.72% 68.12%      0.02s  1.45%  github.com/prometheus/client_golang/prometheus.(*MetricVec).hashLabelValues
+     0.01s  0.72% 68.84%      0.01s  0.72%  go.opentelemetry.io/otel/attribute.Key.String
+     0.01s  0.72% 69.57%      0.01s  0.72%  go.opentelemetry.io/otel/internal/global.(*sfHistogram).Enabled
+     0.01s  0.72% 70.29%      0.01s  0.72%  go.opentelemetry.io/otel/propagation.HeaderCarrier.Get

@@ -67,13 +67,15 @@ var invariantI7 = invariant{"I7", "состав группы соответст�
   LEFT JOIN holds h ON h.group_id=g.id
   LEFT JOIN seats s ON s.id=h.seat_id
   LEFT JOIN sectors sec ON sec.id=s.sector_id
+  LEFT JOIN events e ON e.id=g.event_id
   GROUP BY g.id
   HAVING count(h.id) <> g.expected_count OR
    coalesce(bool_or(h.id IS NOT NULL AND (
     h.event_id IS DISTINCT FROM g.event_id OR h.user_id IS DISTINCT FROM g.user_id OR
     s.sector_id IS DISTINCT FROM g.sector_id OR s.row_no IS DISTINCT FROM g.row_no OR
     s.seat_no IS DISTINCT FROM (g.first_seat_no+h.group_position-1) OR
-    h.group_position IS NULL OR h.group_position > g.expected_count OR sec.kind IS DISTINCT FROM 'seated'
+    h.group_position IS NULL OR h.group_position > g.expected_count OR sec.kind IS DISTINCT FROM 'seated' OR
+    sec.venue_id IS DISTINCT FROM e.venue_id
    )), false)
  ) bad`}
 
@@ -115,12 +117,12 @@ func main() {
 	}
 
 	tw := tabwriter.NewWriter(os.Stdout, 0, 4, 2, ' ', 0)
-	fmt.Fprintln(tw, "ID\tИнвариант\tНарушений\tСтатус")
+	_, _ = fmt.Fprintln(tw, "ID\tИнвариант\tНарушений\tСтатус")
 	violations := 0
 	for _, inv := range checks {
 		var n int64
 		if err := pool.QueryRow(ctx, "/* invariants."+inv.id+" */ "+inv.sql).Scan(&n); err != nil {
-			fmt.Fprintf(tw, "%s\t%s\t-\tОШИБКА: %v\n", inv.id, inv.name, err)
+			_, _ = fmt.Fprintf(tw, "%s\t%s\t-\tОШИБКА: %v\n", inv.id, inv.name, err)
 			violations++
 			continue
 		}
@@ -129,9 +131,12 @@ func main() {
 			status = "НАРУШЕН"
 			violations++
 		}
-		fmt.Fprintf(tw, "%s\t%s\t%d\t%s\n", inv.id, inv.name, n, status)
+		_, _ = fmt.Fprintf(tw, "%s\t%s\t%d\t%s\n", inv.id, inv.name, n, status)
 	}
-	tw.Flush()
+	if err := tw.Flush(); err != nil {
+		fmt.Fprintln(os.Stderr, "вывод инвариантов:", err)
+		os.Exit(2)
+	}
 
 	var stats struct{ holds, confirmed, orders, paid, tickets, groups int64 }
 	statsErr := pool.QueryRow(ctx, `/* invariants.stats */ SELECT

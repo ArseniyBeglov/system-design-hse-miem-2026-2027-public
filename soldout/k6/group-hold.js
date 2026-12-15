@@ -28,7 +28,7 @@ function record(r, expected) {
  serverErrors.add(r.status >= 500 ? 1 : 0);
  unexpected.add(expected.includes(r.status) ? 0 : 1);
 }
-export default function () {
+function purchase() {
  const i = exec.scenario.iterationInTest;
  // Фиксированное распределение по четырём сидячим секторам.
  const bucket = (i * 37) % 100;
@@ -39,31 +39,32 @@ export default function () {
  const sizeBucket = (Math.floor(i/100)*3 + i*7) % 10;
  const n = sizeBucket < 2 ? 1 : sizeBucket < 7 ? 2 : sizeBucket < 9 ? 3 : 4;
  const user = uuid();
- let bought = false;
- try {
   const j=http.post(BASE_URL+'/v1/events/'+event+'/queue/join',JSON.stringify({user_id:user}),
    {headers:json,tags:{name:'queue_join'}});
-  record(j,[200]); if(j.status!==200) return;
+  record(j,[200]); if(j.status!==200) return false;
   const key=uuid();
   const g=http.post(BASE_URL+'/v1/holds/group',JSON.stringify({event_id:event,user_id:user,sector_id:sector,count:n}),
    {headers:{...json,'X-Admission-Token':j.json('token'),'Idempotency-Key':key},tags:{name:'group'}});
   record(g,[201,409]);
-  if(g.status===409) { conflicts.add(1); return; }
-  if(g.status!==201) return;
+  if(g.status===409) { conflicts.add(1); return false; }
+  if(g.status!==201) return false;
   groupOK.add(g.timings.duration);
   const holds=g.json('holds');
   const ids=holds.map(h=>h.seat_id);
   const valid=ids.length===n && ids.every((id,k)=>k===0 || id===ids[0]+k)
    && Math.floor((ids[0]-1)%1000/50)===Math.floor((ids[n-1]-1)%1000/50);
   check(g,{'состав группы':()=>valid});
-  if(!valid) { unexpected.add(1); return; }
-  const o=createOrder(user,holds.map(h=>h.id)); record(o,[201]); if(o.status!==201) return;
-  const p=pay(o.json('id'),uuid()); record(p,[200]); if(p.status!==200 || p.json('status')!=='paid') return;
+  if(!valid) { unexpected.add(1); return false; }
+  const o=createOrder(user,holds.map(h=>h.id)); record(o,[201]); if(o.status!==201) return false;
+  const p=pay(o.json('id'),uuid()); record(p,[200]); if(p.status!==200 || p.json('status')!=='paid') return false;
   const t=tickets(user); record(t,[200]);
-  if(t.status!==200) return;
+  if(t.status!==200) return false;
   const ticketsList=t.json('tickets')||[];
   const matches=ids.every(id=>ticketsList.some(ticket=>ticket.seat_id===id && ticket.event_id===event));
   check(t,{'билеты на удержанные места':()=>matches});
-  bought=matches;
- } finally { purchases.add(bought); }
+  return matches;
+}
+
+export default function () {
+ purchases.add(purchase());
 }

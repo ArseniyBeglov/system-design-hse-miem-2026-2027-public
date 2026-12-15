@@ -154,7 +154,9 @@ func TestConcurrentHolds_ExactlyOneWins(t *testing.T) {
 	if _, err := svc.CreateHold(ctx, api.CreateHoldInput{EventID: eventID, SeatID: 100, UserID: uuid.New(), AdmissionToken: "ok"}); !errors.Is(err, api.ErrSeatSold) {
 		t.Fatalf("проданное место нельзя удержать: %v", err)
 	}
+	testOriginalLimitRace(t, ctx, pool, svc, eventID)
 	testGroupFlows(t, ctx, pool, eventID)
+	testGroupCompetition(t, ctx, pool)
 	// Отсутствие токена допуска → ErrAdmissionRequired.
 	if _, err := svc.CreateHold(ctx, api.CreateHoldInput{EventID: eventID, SeatID: 101, UserID: uuid.New()}); !errors.Is(err, api.ErrAdmissionRequired) {
 		t.Fatalf("без токена ожидался ErrAdmissionRequired: %v", err)
@@ -253,6 +255,12 @@ func testGroupFlows(t *testing.T, ctx context.Context, pool *db.Pool, eventID uu
 	if created != 1 {
 		t.Fatalf("создано %d групп", created)
 	}
+	testGroupCheckout(t, ctx, pool, svc, store, group, in)
+}
+
+func testGroupCheckout(t *testing.T, ctx context.Context, pool *db.Pool, svc *app.Service, store *bookingpg.Store, group api.Group, in api.CreateGroupInput) {
+	t.Helper()
+	eventID, user, sector := in.EventID, in.UserID, in.SectorID
 	changed := in
 	changed.Count = 3
 	if _, _, err := svc.CreateGroup(ctx, changed); !errors.Is(err, api.ErrIdempotencyConflict) {
@@ -288,6 +296,12 @@ func testGroupFlows(t *testing.T, ctx context.Context, pool *db.Pool, eventID uu
 		t.Fatalf("неполный откат: %d %v", n, err)
 	}
 
+	testMixedLimit(t, ctx, pool, svc, eventID, sector)
+}
+
+func testMixedLimit(t *testing.T, ctx context.Context, pool *db.Pool, svc *app.Service, eventID, sector uuid.UUID) {
+	t.Helper()
+	var wg sync.WaitGroup
 	// Группа и обычное удержание конкурируют за лимит одного пользователя.
 	mixedUser := uuid.New()
 	errs := make(chan error, 10)
@@ -314,5 +328,89 @@ func testGroupFlows(t *testing.T, ctx context.Context, pool *db.Pool, eventID uu
 	var count int
 	if err := pool.QueryRow(ctx, "/* test.mixed */ SELECT count(*) FROM holds WHERE event_id=$1 AND user_id=$2 AND status IN ('active','confirmed')", eventID, mixedUser).Scan(&count); err != nil || count > 4 || count == 0 {
 		t.Fatalf("лимит после гонки: %d %v", count, err)
+	}
+}
+
+func testGroupCompetition(t *testing.T, ctx context.Context, pool *db.Pool) {
+	t.Helper()
+	catalog := catalogapp.New(catalogpg.New(pool), nil, catalogapp.Options{}, nil, slog.Default())
+	svc := app.New(bookingpg.New(pool), catalog, fakeQueue{}, fakePayment{}, fakeTickets{}, app.Options{HoldTTL: time.Minute}, slog.Default())
+	event := uuid.MustParse("10000000-0000-4000-8000-000000000002")
+	sector := uuid.MustParse("30000000-0000-4000-8000-0000000007d1")
+	in := api.CreateGroupInput{EventID: event, UserID: uuid.New(), SectorID: sector, Count: 4, AdmissionToken: "ok", IdempotencyKey: "test"}
+	bad := in
+	bad.SectorID = uuid.MustParse("30000000-0000-4000-8000-0000000007d2")
+	if _, _, err := svc.CreateGroup(ctx, bad); !errors.Is(err, api.ErrInvalidSector) {
+		t.Fatalf("standing: %v", err)
+	}
+	bad.SectorID = uuid.MustParse("30000000-0000-4000-8000-0000000003e9")
+	if _, _, err := svc.CreateGroup(ctx, bad); !errors.Is(err, api.ErrInvalidSector) {
+		t.Fatalf("чужая площадка: %v", err)
+	}
+	bad = in
+	bad.AdmissionToken = ""
+	if _, _, err := svc.CreateGroup(ctx, bad); !errors.Is(err, api.ErrAdmissionRequired) {
+		t.Fatalf("допуск: %v", err)
+	}
+	testCompetingRequests(t, ctx, pool, svc, in)
+}
+
+type competingOutcome struct {
+	group, success bool
+	err            error
+}
+
+func competingRequest(ctx context.Context, svc *app.Service, in api.CreateGroupInput, i int) competingOutcome {
+	if i%4 == 0 {
+		_, err := svc.CreateHold(ctx, api.CreateHoldInput{EventID: in.EventID, UserID: uuid.New(), SeatID: 3001, AdmissionToken: "ok"})
+		return competingOutcome{false, err == nil, err}
+	}
+	in.UserID = uuid.New()
+	in.IdempotencyKey = uuid.NewString()
+	g, _, err := svc.CreateGroup(ctx, in)
+	if err == nil && len(g.Holds) != 4 {
+		return competingOutcome{true, false, errors.New("неполная группа")}
+	}
+	return competingOutcome{true, err == nil, err}
+}
+
+func testCompetingRequests(t *testing.T, ctx context.Context, pool *db.Pool, svc *app.Service, in api.CreateGroupInput) {
+	t.Helper()
+	var wg sync.WaitGroup
+	results := make(chan competingOutcome, 16)
+	start := make(chan struct{})
+	for i := 0; i < 16; i++ {
+		wg.Add(1)
+		go func(i int) { defer wg.Done(); <-start; results <- competingRequest(ctx, svc, in, i) }(i)
+	}
+	close(start)
+	wg.Wait()
+	close(results)
+	checkCompetingResults(t, results)
+	var duplicate int
+	err := pool.QueryRow(ctx, "/* test.group_race */ SELECT count(*) FROM (SELECT seat_id FROM holds WHERE event_id=$1 AND status IN ('active','confirmed') GROUP BY seat_id HAVING count(*)>1) d", in.EventID).Scan(&duplicate)
+	if err != nil || duplicate != 0 {
+		t.Fatalf("дубли мест: %d %v", duplicate, err)
+	}
+}
+
+func checkCompetingResults(t *testing.T, results <-chan competingOutcome) {
+	t.Helper()
+	groups, ordinary := 0, 0
+	for r := range results {
+		if r.success {
+			if r.group {
+				groups++
+			} else {
+				ordinary++
+			}
+			continue
+		}
+		if !errors.Is(r.err, api.ErrSeatHeld) && !errors.Is(r.err, api.ErrSeatsUnavailable) {
+			t.Errorf("гонка мест: %v", r.err)
+		}
+	}
+	if groups == 0 || ordinary > 1 {
+		t.Fatalf("группы=%d обычные=%d", groups, ordinary)
 	}
 }

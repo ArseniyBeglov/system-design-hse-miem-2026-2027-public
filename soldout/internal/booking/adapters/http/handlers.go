@@ -145,8 +145,10 @@ func mapErr(err error) error {
 	switch {
 	case errors.Is(err, context.DeadlineExceeded):
 		return httpx.Wrap(http.StatusServiceUnavailable, "booking_timeout", err)
-	case errors.Is(err, api.ErrNoSegment), errors.Is(err, api.ErrInvalidSector):
-		return httpx.Wrap(http.StatusUnprocessableEntity, "invalid_sector_or_segment", err)
+	case errors.Is(err, api.ErrNoSegment):
+		return httpx.Wrap(http.StatusUnprocessableEntity, "no_segment", err)
+	case errors.Is(err, api.ErrInvalidSector):
+		return httpx.Wrap(http.StatusUnprocessableEntity, "invalid_sector", err)
 	case errors.Is(err, api.ErrSeatsUnavailable):
 		return httpx.Wrap(http.StatusConflict, "seats_unavailable", err)
 	case errors.Is(err, catalogapi.ErrSectorNotFound):

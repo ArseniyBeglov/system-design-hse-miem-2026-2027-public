@@ -1,0 +1,36 @@
+level=warning msg="[runner/nolint_filter] Found unknown linters in //nolint directives: after-commit идемпотентно, restore при повторе pay"
+../../Users/arseniibeglov/Study/system design/system-design-hse-miem-2026-2027-public/soldout/cmd/notifier/main.go:107:1: cognitive complexity 25 of func `run` is high (> 15) (gocognit)
+func run(cfg config) error {
+^
+../../Users/arseniibeglov/Study/system design/system-design-hse-miem-2026-2027-public/soldout/cmd/soldout/main.go:65:1: cognitive complexity 18 of func `run` is high (> 15) (gocognit)
+func run() error {
+^
+../../Users/arseniibeglov/Study/system design/system-design-hse-miem-2026-2027-public/soldout/internal/booking/adapters/pg/store_integration_test.go:29:1: cognitive complexity 38 of func `TestConcurrentHolds_ExactlyOneWins` is high (> 15) (gocognit)
+func TestConcurrentHolds_ExactlyOneWins(t *testing.T) {
+^
+../../Users/arseniibeglov/Study/system design/system-design-hse-miem-2026-2027-public/soldout/internal/booking/app/expirer.go:70:1: cognitive complexity 18 of func `(*Expirer).tick` is high (> 15) (gocognit)
+func (e *Expirer) tick(ctx context.Context) {
+^
+../../Users/arseniibeglov/Study/system design/system-design-hse-miem-2026-2027-public/soldout/internal/booking/app/service.go:207:1: cognitive complexity 23 of func `(*Service).CreateOrder` is high (> 15) (gocognit)
+func (s *Service) CreateOrder(ctx context.Context, in api.CreateOrderInput) (api.Order, bool, error) {
+^
+../../Users/arseniibeglov/Study/system design/system-design-hse-miem-2026-2027-public/soldout/internal/booking/app/service.go:264:1: cognitive complexity 92 of func `(*Service).payOrder` is high (> 15) (gocognit)
+func (s *Service) payOrder(ctx context.Context, in api.PayOrderInput) (api.Order, error) {
+^
+../../Users/arseniibeglov/Study/system design/system-design-hse-miem-2026-2027-public/soldout/internal/notification/adapters/kafka/kafka.go:115:1: cognitive complexity 21 of func `(*Consumer).Run` is high (> 15) (gocognit)
+func (c *Consumer) Run(ctx context.Context, handle func(context.Context, app.Message) error) error {
+^
+../../Users/arseniibeglov/Study/system design/system-design-hse-miem-2026-2027-public/soldout/internal/platform/config/config.go:46:1: cognitive complexity 21 of func `FromEnv` is high (> 15) (gocognit)
+func FromEnv() (Config, error) {
+^
+../../Users/arseniibeglov/Study/system design/system-design-hse-miem-2026-2027-public/soldout/internal/platform/db/pool.go:39:1: cognitive complexity 16 of func `NewPool` is high (> 15) (gocognit)
+func NewPool(ctx context.Context, url string, opts PoolOptions, m *metrics.Metrics) (*Pool, error) {
+^
+../../Users/arseniibeglov/Study/system design/system-design-hse-miem-2026-2027-public/soldout/internal/platform/httpx/serve_test.go:17:1: cognitive complexity 17 of func `TestServeUntil_InFlightRequestsComplete` is high (> 15) (gocognit)
+func TestServeUntil_InFlightRequestsComplete(t *testing.T) {
+^
+../../Users/arseniibeglov/Study/system design/system-design-hse-miem-2026-2027-public/soldout/internal/platform/outbox/outbox_integration_test.go:75:1: cognitive complexity 28 of func `TestOutboxAppend` is high (> 15) (gocognit)
+func TestOutboxAppend(t *testing.T) {
+^
+11 issues:
+* gocognit: 11

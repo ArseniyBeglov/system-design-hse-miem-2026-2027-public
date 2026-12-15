@@ -1,0 +1,24 @@
+cmd/mailgw/main.go:180:23: Error return value of `resp.Body.Close` is not checked (errcheck)
+	defer resp.Body.Close()
+	                     ^
+internal/notification/adapters/http/sender.go:98:23: Error return value of `resp.Body.Close` is not checked (errcheck)
+	defer resp.Body.Close()
+	                     ^
+internal/platform/db/db.go:52:15: Error return value of `m.Close` is not checked (errcheck)
+	defer m.Close()
+	             ^
+internal/platform/db/pgbouncer.go:31:18: Error return value of `conn.Close` is not checked (errcheck)
+	defer conn.Close(ctx)
+	                ^
+internal/platform/httpx/serve_test.go:79:10: Error return value of `c.Close` is not checked (errcheck)
+		c.Close()
+		       ^
+internal/platform/otel/otel_test.go:77:18: Error return value of `resp.Body.Close` is not checked (errcheck)
+		resp.Body.Close()
+		               ^
+cmd/soldout/main.go:149:30: SA1019: github.com/go-chi/chi/v5/middleware.RealIP is deprecated: RealIP is vulnerable to IP spoofing — it mutates r.RemoteAddr to the leftmost X-Forwarded-For value, or to True-Client-IP / X-Real-IP whether or not your infrastructure actually sets them. See GHSA-3fxj-6jh8-hvhx, GHSA-rjr7-jggh-pgcp, GHSA-9g5q-2w5x-hmxf. (staticcheck)
+	r.Use(middleware.RequestID, middleware.RealIP, otel.NameByRoute, httpx.WithLogger(logger), httpx.Recover)
+	                            ^
+7 issues:
+* errcheck: 6
+* staticcheck: 1

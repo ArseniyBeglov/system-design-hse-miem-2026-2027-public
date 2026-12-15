@@ -1,0 +1,38 @@
+File: soldout
+Build ID: 5524e8758e7a737dcf24543677b7296483aea542
+Type: cpu
+Time: 2026-12-15 14:14:20 MSK
+Duration: 20s, Total samples = 1.43s ( 7.15%)
+Showing nodes accounting for 1.06s, 74.13% of 1.43s total
+Showing top 30 nodes out of 420
+      flat  flat%   sum%        cum   cum%
+     0.48s 33.57% 33.57%      0.48s 33.57%  internal/runtime/syscall/linux.Syscall6
+     0.22s 15.38% 48.95%      0.22s 15.38%  runtime.futex
+     0.03s  2.10% 51.05%      0.03s  2.10%  internal/runtime/maps.(*groupReference).key (inline)
+     0.02s  1.40% 52.45%      0.02s  1.40%  reflect.flag.kind
+     0.02s  1.40% 53.85%      0.02s  1.40%  runtime.interhash
+     0.02s  1.40% 55.24%      0.07s  4.90%  runtime.mallocgc
+     0.02s  1.40% 56.64%      0.02s  1.40%  runtime.mapaccess2_fast64
+     0.02s  1.40% 58.04%      0.02s  1.40%  runtime.memequal
+     0.02s  1.40% 59.44%      0.02s  1.40%  runtime.nanotime
+     0.01s   0.7% 60.14%      0.01s   0.7%  context.(*cancelCtx).cancel
+     0.01s   0.7% 60.84%      0.01s   0.7%  context.(*valueCtx).Done
+     0.01s   0.7% 61.54%      0.01s   0.7%  crypto/internal/sysrand.Read
+     0.01s   0.7% 62.24%      0.01s   0.7%  encoding/json/v2.makeStructArshaler.func2
+     0.01s   0.7% 62.94%      0.01s   0.7%  fmt.(*fmt).pad
+     0.01s   0.7% 63.64%      0.01s   0.7%  github.com/go-chi/chi/v5.(*Context).RoutePattern
+     0.01s   0.7% 64.34%      0.01s   0.7%  github.com/jackc/pgx/v5.(*Conn).getRows
+     0.01s   0.7% 65.03%      0.01s   0.7%  github.com/jackc/pgx/v5.(*ExtendedQueryBuilder).reset
+     0.01s   0.7% 65.73%      0.18s 12.59%  github.com/jackc/pgx/v5/pgproto3.(*chunkReader).Next
+     0.01s   0.7% 66.43%      0.01s   0.7%  github.com/jackc/pgx/v5/pgtype.(*wrapByte16EncodePlan).Encode
+     0.01s   0.7% 67.13%      0.02s  1.40%  github.com/jackc/pgx/v5/pgtype.(*wrapSliceEncodeReflectPlan).Encode
+     0.01s   0.7% 67.83%      0.01s   0.7%  github.com/jackc/pgx/v5/pgtype.encodePlanInt4CodecBinaryInt64Valuer.Encode
+     0.01s   0.7% 68.53%      0.14s  9.79%  github.com/nikolaysavelev/soldout/internal/booking/app.(*Service).payOrder.func3
+     0.01s   0.7% 69.23%      0.02s  1.40%  github.com/prometheus/client_golang/prometheus.(*MetricVec).hashLabelValues
+     0.01s   0.7% 69.93%      0.01s   0.7%  github.com/prometheus/client_golang/prometheus.hashAdd
+     0.01s   0.7% 70.63%      0.01s   0.7%  go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp/internal/semconv.HTTPServer.RecordMetrics
+     0.01s   0.7% 71.33%      0.01s   0.7%  go.opentelemetry.io/otel/sdk/trace.(*recordingSpan).IsRecording
+     0.01s   0.7% 72.03%      0.01s   0.7%  go.opentelemetry.io/otel/sdk/trace.(*recordingSpan).snapshot
+     0.01s   0.7% 72.73%      0.03s  2.10%  go.opentelemetry.io/otel/sdk/trace.(*tracer).Start
+     0.01s   0.7% 73.43%      0.01s   0.7%  go.opentelemetry.io/otel/trace.WithSpanKind.func1
+     0.01s   0.7% 74.13%      0.01s   0.7%  google.golang.org/protobuf/internal/impl.(*MessageInfo).sizePointerSlow

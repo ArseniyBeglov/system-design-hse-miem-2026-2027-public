@@ -1,0 +1,2 @@
+eventbus_dropped_total 0
+eventbus_queue_depth 0

@@ -1,9 +1,10 @@
 package domain
 
 import (
+	"sort"
+
 	"github.com/google/uuid"
 	"github.com/nikolaysavelev/soldout/internal/booking/api"
-	"sort"
 )
 
 // Position задаёт геометрию места без зависимости от хранилища каталога.
@@ -38,23 +39,28 @@ func FindSegment(positions []Position, taken map[int64]bool, count int) (segment
 		return seats[i].Number < seats[j].Number
 	})
 	for i := 0; i+count <= len(seats); i++ {
-		ok, free := true, true
-		for j := 0; j < count; j++ {
-			p := seats[i+j]
-			if p.Row != seats[i].Row || p.Number != seats[i].Number+j {
-				ok = false
-				break
-			}
-			if taken[p.ID] {
-				free = false
-			}
+		valid, free := segmentAt(seats, i, count, taken)
+		if !valid {
+			continue
 		}
-		if ok {
-			exists = true
-			if free {
-				return seats[i : i+count], true
-			}
+		exists = true
+		if free {
+			return seats[i : i+count], true
 		}
 	}
 	return nil, exists
+}
+
+func segmentAt(seats []Position, start, count int, taken map[int64]bool) (bool, bool) {
+	free := true
+	for j := 0; j < count; j++ {
+		p := seats[start+j]
+		if p.Row != seats[start].Row || p.Number != seats[start].Number+j {
+			return false, false
+		}
+		if taken[p.ID] {
+			free = false
+		}
+	}
+	return true, free
 }

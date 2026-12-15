@@ -100,32 +100,12 @@ var _ api.Service = (*Service)(nil)
 
 // CreateHold — FR-3/FR-7: удержать место на HoldTTL; 409 если занято, 422 если лимит.
 func (s *Service) CreateHold(ctx context.Context, in api.CreateHoldInput) (api.Hold, error) {
-	if in.EventID == uuid.Nil || in.UserID == uuid.Nil || in.SeatID <= 0 {
-		return api.Hold{}, fmt.Errorf("%w: event_id, seat_id и user_id обязательны", api.ErrValidation)
-	}
-	ev, err := s.catalog.GetEvent(ctx, in.EventID)
-	if err != nil {
-		return api.Hold{}, err
-	}
-	if ev.SalesState != catalogapi.SalesOpen {
-		return api.Hold{}, fmt.Errorf("%w: состояние %s", api.ErrSalesClosed, ev.SalesState)
-	}
-	seat, err := s.catalog.GetSeat(ctx, in.SeatID)
-	if err != nil {
-		return api.Hold{}, err
-	}
-	if seat.VenueID != ev.VenueID {
-		return api.Hold{}, api.ErrSeatNotInEvent
-	}
-	if err := s.queue.Validate(ctx, in.AdmissionToken, in.EventID, in.UserID); err != nil {
-		if errors.Is(err, queueapi.ErrAdmissionInvalid) {
-			return api.Hold{}, fmt.Errorf("%w: %v", api.ErrAdmissionRequired, err)
-		}
+	if err := s.validateHold(ctx, in); err != nil {
 		return api.Hold{}, err
 	}
 
 	hold := domain.NewHold(in.EventID, in.SeatID, in.UserID, s.now(), s.opts.HoldTTL)
-	err = s.store.InTx(ctx, func(tx Tx) error {
+	err := s.store.InTx(ctx, func(tx Tx) error {
 		// Общий замок пользователя защищает лимит и для разных мест.
 		if err := tx.LockUser(ctx, in.EventID, in.UserID); err != nil {
 			return err
@@ -155,6 +135,33 @@ func (s *Service) CreateHold(ctx context.Context, in api.CreateHoldInput) (api.H
 	}
 	s.publishSeat(ctx, hold.EventID, hold.SeatID, api.SeatStateHeld, hold.ID)
 	return hold.ToAPI(), nil
+}
+
+func (s *Service) validateHold(ctx context.Context, in api.CreateHoldInput) error {
+	if in.EventID == uuid.Nil || in.UserID == uuid.Nil || in.SeatID <= 0 {
+		return fmt.Errorf("%w: event_id, seat_id и user_id обязательны", api.ErrValidation)
+	}
+	ev, err := s.catalog.GetEvent(ctx, in.EventID)
+	if err != nil {
+		return err
+	}
+	if ev.SalesState != catalogapi.SalesOpen {
+		return fmt.Errorf("%w: состояние %s", api.ErrSalesClosed, ev.SalesState)
+	}
+	seat, err := s.catalog.GetSeat(ctx, in.SeatID)
+	if err != nil {
+		return err
+	}
+	if seat.VenueID != ev.VenueID {
+		return api.ErrSeatNotInEvent
+	}
+	if err := s.queue.Validate(ctx, in.AdmissionToken, in.EventID, in.UserID); err != nil {
+		if errors.Is(err, queueapi.ErrAdmissionInvalid) {
+			return fmt.Errorf("%w: %v", api.ErrAdmissionRequired, err)
+		}
+		return err
+	}
+	return nil
 }
 
 // publishSeat публикует SeatStateChanged после commit (карта зала — проекция в catalog).

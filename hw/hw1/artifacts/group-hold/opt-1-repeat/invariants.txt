@@ -1,0 +1,18 @@
+docker compose -f docker-compose.yml -f compose/lesson-02.yml -f compose/lesson-04.yml -f compose/lite.yml --profile tools run --rm invariants
+ Container hw1-v3-codex-postgres-1 Running
+ Container hw1-v3-codex-postgres-1 Waiting
+ Container hw1-v3-codex-postgres-1 Healthy
+ Container hw1-v3-codex-invariants-run-b00c5a86e496 Creating
+ Container hw1-v3-codex-invariants-run-b00c5a86e496 Created
+ID  Инвариант                                                                      Нарушений  Статус
+I1  нет двух active hold на одно (event, seat)                                     0          OK
+I2  нет двух tickets на одно (event, seat)                                         0          OK
+I3  у каждого paid заказа есть ticket на каждую позицию                            0          OK
+I4  у пользователя ≤ 4 билетов на мероприятие                                      0          OK
+I7  состав группы соответствует ожидаемому отрезку                                 0          OK
+I6  проекция карты (catalog_seat_state) совпадает с истиной (holds) — с занятия 2  0          OK
+I5  каждому paid заказу — ровно одна notification (с занятия 3)                    0          OK
+
+active holds=0 confirmed holds=2377 orders=1081 paid=1081 tickets=2377 groups=1081
+
+Все инварианты соблюдены.

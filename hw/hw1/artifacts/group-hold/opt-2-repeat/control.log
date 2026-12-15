@@ -1,0 +1,170 @@
+/Library/Developer/CommandLineTools/usr/bin/make pg-reset >/dev/null 2>&1 || true
+docker compose -f docker-compose.yml -f compose/lesson-02.yml -f compose/lesson-04.yml -f compose/lite.yml --profile load run --rm --no-deps -e STORM_VUS=30 -e STORM_DURATION=15s k6 run --summary-export=/results/storm-opt-2-repeat.json /scripts/storm.js
+ Container hw1-v3-codex-k6-run-9639df5376d7 Creating
+ Container hw1-v3-codex-k6-run-9639df5376d7 Created
+
+         /\      Grafana   /‾‾/
+    /\  /  \     |\  __   /  /
+   /  \/    \    | |/ /  /   ‾‾\
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/
+
+     execution: local
+        script: /scripts/storm.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 30 max VUs, 45s max duration (incl. graceful stop):
+              * storm: Up to 30 looping VUs for 35s over 3 stages (gracefulRampDown: 10s, gracefulStop: 30s)
+
+
+running (01.0s), 02/30 VUs, 609 complete and 0 interrupted iterations
+storm   [   3% ] 02/30 VUs  01.0s/35.0s
+
+running (02.0s), 05/30 VUs, 2138 complete and 0 interrupted iterations
+storm   [   6% ] 05/30 VUs  02.0s/35.0s
+
+running (03.0s), 08/30 VUs, 3630 complete and 0 interrupted iterations
+storm   [   9% ] 08/30 VUs  03.0s/35.0s
+
+running (04.0s), 11/30 VUs, 5163 complete and 0 interrupted iterations
+storm   [  11% ] 11/30 VUs  04.0s/35.0s
+
+running (05.0s), 14/30 VUs, 6797 complete and 0 interrupted iterations
+storm   [  14% ] 14/30 VUs  05.0s/35.0s
+
+running (06.0s), 17/30 VUs, 8441 complete and 0 interrupted iterations
+storm   [  17% ] 17/30 VUs  06.0s/35.0s
+
+running (07.0s), 20/30 VUs, 10096 complete and 0 interrupted iterations
+storm   [  20% ] 20/30 VUs  07.0s/35.0s
+
+running (08.0s), 23/30 VUs, 11847 complete and 0 interrupted iterations
+storm   [  23% ] 23/30 VUs  08.0s/35.0s
+
+running (09.0s), 26/30 VUs, 13683 complete and 0 interrupted iterations
+storm   [  26% ] 26/30 VUs  09.0s/35.0s
+
+running (10.0s), 29/30 VUs, 15437 complete and 0 interrupted iterations
+storm   [  29% ] 29/30 VUs  10.0s/35.0s
+
+running (11.0s), 30/30 VUs, 17246 complete and 0 interrupted iterations
+storm   [  31% ] 30/30 VUs  11.0s/35.0s
+
+running (12.0s), 30/30 VUs, 18993 complete and 0 interrupted iterations
+storm   [  34% ] 30/30 VUs  12.0s/35.0s
+
+running (13.0s), 30/30 VUs, 20778 complete and 0 interrupted iterations
+storm   [  37% ] 30/30 VUs  13.0s/35.0s
+
+running (14.0s), 30/30 VUs, 22604 complete and 0 interrupted iterations
+storm   [  40% ] 30/30 VUs  14.0s/35.0s
+
+running (15.0s), 30/30 VUs, 24439 complete and 0 interrupted iterations
+storm   [  43% ] 30/30 VUs  15.0s/35.0s
+
+running (16.0s), 30/30 VUs, 26259 complete and 0 interrupted iterations
+storm   [  46% ] 30/30 VUs  16.0s/35.0s
+
+running (17.0s), 30/30 VUs, 28129 complete and 0 interrupted iterations
+storm   [  49% ] 30/30 VUs  17.0s/35.0s
+
+running (18.0s), 30/30 VUs, 29958 complete and 0 interrupted iterations
+storm   [  51% ] 30/30 VUs  18.0s/35.0s
+
+running (19.0s), 30/30 VUs, 31811 complete and 0 interrupted iterations
+storm   [  54% ] 30/30 VUs  19.0s/35.0s
+
+running (20.0s), 30/30 VUs, 33629 complete and 0 interrupted iterations
+storm   [  57% ] 30/30 VUs  20.0s/35.0s
+
+running (21.0s), 30/30 VUs, 35526 complete and 0 interrupted iterations
+storm   [  60% ] 30/30 VUs  21.0s/35.0s
+
+running (22.0s), 30/30 VUs, 37338 complete and 0 interrupted iterations
+storm   [  63% ] 30/30 VUs  22.0s/35.0s
+
+running (23.0s), 30/30 VUs, 39200 complete and 0 interrupted iterations
+storm   [  66% ] 30/30 VUs  23.0s/35.0s
+
+running (24.0s), 30/30 VUs, 41085 complete and 0 interrupted iterations
+storm   [  69% ] 30/30 VUs  24.0s/35.0s
+
+running (25.0s), 30/30 VUs, 43050 complete and 0 interrupted iterations
+storm   [  71% ] 30/30 VUs  25.0s/35.0s
+
+running (26.0s), 28/30 VUs, 44873 complete and 0 interrupted iterations
+storm   [  74% ] 28/30 VUs  26.0s/35.0s
+
+running (27.0s), 25/30 VUs, 46757 complete and 0 interrupted iterations
+storm   [  77% ] 25/30 VUs  27.0s/35.0s
+
+running (28.0s), 22/30 VUs, 48604 complete and 0 interrupted iterations
+storm   [  80% ] 22/30 VUs  28.0s/35.0s
+
+running (29.0s), 19/30 VUs, 50541 complete and 0 interrupted iterations
+storm   [  83% ] 19/30 VUs  29.0s/35.0s
+
+running (30.0s), 16/30 VUs, 52416 complete and 0 interrupted iterations
+storm   [  86% ] 16/30 VUs  30.0s/35.0s
+
+running (31.0s), 13/30 VUs, 54328 complete and 0 interrupted iterations
+storm   [  89% ] 13/30 VUs  31.0s/35.0s
+
+running (32.0s), 10/30 VUs, 56139 complete and 0 interrupted iterations
+storm   [  91% ] 10/30 VUs  32.0s/35.0s
+
+running (33.0s), 07/30 VUs, 58045 complete and 0 interrupted iterations
+storm   [  94% ] 07/30 VUs  33.0s/35.0s
+
+running (34.0s), 04/30 VUs, 59890 complete and 0 interrupted iterations
+storm   [  97% ] 04/30 VUs  34.0s/35.0s
+
+running (35.0s), 01/30 VUs, 61084 complete and 0 interrupted iterations
+storm   [ 100% ] 01/30 VUs  35.0s/35.0s
+
+
+  █ THRESHOLDS
+
+    http_req_duration{name:hold}
+    ✓ 'p(99)<500' p(99)=61.37ms
+
+    http_req_duration{name:seatmap}
+    ✓ 'p(99)<200' p(99)=2.14ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS
+
+    checks_total.......: 109964  3141.705522/s
+    checks_succeeded...: 100.00% 109964 out of 109964
+    checks_failed......: 0.00%   0 out of 109964
+
+    ✓ queue/join 200
+    ✓ hold 201/409
+    ✓ seatmap 200
+
+    HTTP
+    http_req_duration..............: avg=6.77ms   p(50)=2.8ms    p(95)=44.13ms p(99)=58.29ms max=90.24ms
+      { expected_response:true }...: avg=6.77ms   p(50)=2.8ms    p(95)=44.13ms p(99)=58.29ms max=90.24ms
+      { name:hold }................: avg=10.85ms  p(50)=6.49ms   p(95)=53.01ms p(99)=61.37ms max=90.24ms
+      { name:seatmap }.............: avg=458.86µs p(50)=349.87µs p(95)=1.13ms  p(99)=2.14ms  max=6.9ms
+    http_req_failed................: 0.00%  0 out of 109964
+    http_reqs......................: 109964 3141.705522/s
+
+    EXECUTION
+    iteration_duration.............: avg=12.27ms  p(50)=8.01ms   p(95)=56.72ms p(99)=64.93ms max=95.74ms
+    iterations.....................: 61088  1745.303071/s
+    vus............................: 1      min=1           max=30
+    vus_max........................: 30     min=30          max=30
+
+    NETWORK
+    data_received..................: 588 MB 17 MB/s
+    data_sent......................: 28 MB  792 kB/s
+
+
+
+
+running (35.0s), 00/30 VUs, 61088 complete and 0 interrupted iterations
+storm ✓ [ 100% ] 00/30 VUs  35s
