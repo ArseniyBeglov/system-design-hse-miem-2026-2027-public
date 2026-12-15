@@ -279,7 +279,7 @@ func testGroupFlows(t *testing.T, ctx context.Context, pool *db.Pool, eventID uu
 			return err
 		}
 		h := domain.NewHold(eventID, group.Holds[0].SeatID, g.UserID, time.Now(), time.Minute)
-		return tx.InsertGroupHold(ctx, h, g.ID, 1)
+		return tx.InsertGroupHolds(ctx, []domain.Hold{h}, g.ID)
 	}); !errors.Is(err, api.ErrSeatHeld) {
 		t.Fatalf("ожидался откат при занятом месте: %v", err)
 	}

@@ -16,7 +16,9 @@ export const options = {
  thresholds: {
   server_errors: ['count==0'], unexpected_responses: ['count==0'],
   purchase_success: ['rate>=0.95'], dropped_iterations: ['count==0'],
-  group_success_ms: ['p(99)<300'], 'http_req_duration{name:order}': ['p(99)<500'],
+  group_success_ms: ['p(99)<300'], 'http_req_duration{name:queue_join}': ['p(99)<100'],
+  'http_req_duration{name:group}': ['p(99)<300'], 'http_req_duration{name:tickets}': ['p(99)<500'],
+  'http_req_duration{name:order}': ['p(99)<500'],
   'http_req_duration{name:pay}': ['p(99)<1000'],
  },
  summaryTrendStats: ['avg','p(50)','p(95)','p(99)','max'],

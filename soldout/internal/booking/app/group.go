@@ -91,10 +91,8 @@ func (s *Service) CreateGroup(ctx context.Context, in api.CreateGroupInput) (api
 				lockIDs = append(lockIDs, p.ID)
 			}
 			sort.Slice(lockIDs, func(i, j int) bool { return lockIDs[i] < lockIDs[j] })
-			for _, id := range lockIDs {
-				if err := tx.LockSeat(ctx, in.EventID, id); err != nil {
-					return err
-				}
+			if err := tx.LockSeats(ctx, in.EventID, lockIDs); err != nil {
+				return err
 			}
 			g = domain.Group{ID: uuid.New(), EventID: in.EventID, UserID: in.UserID, SectorID: in.SectorID, Key: in.IdempotencyKey, Count: in.Count, Row: segment[0].Row, First: segment[0].Number}
 			if err := tx.InsertGroup(ctx, g); err != nil {
@@ -102,12 +100,14 @@ func (s *Service) CreateGroup(ctx context.Context, in api.CreateGroupInput) (api
 			}
 			now := s.now()
 			result = api.Group{ID: g.ID, Holds: make([]api.Hold, 0, len(segment))}
-			for i, p := range segment {
+			newHolds := make([]domain.Hold, 0, len(segment))
+			for _, p := range segment {
 				h := domain.NewHold(in.EventID, p.ID, in.UserID, now, s.opts.HoldTTL)
-				if err := tx.InsertGroupHold(ctx, h, g.ID, i+1); err != nil {
-					return err
-				}
+				newHolds = append(newHolds, h)
 				result.Holds = append(result.Holds, h.ToAPI())
+			}
+			if err := tx.InsertGroupHolds(ctx, newHolds, g.ID); err != nil {
+				return err
 			}
 			created = true
 			return nil

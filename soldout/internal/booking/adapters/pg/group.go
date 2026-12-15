@@ -73,13 +73,39 @@ func (q *queries) InsertGroup(ctx context.Context, g domain.Group) error {
 	return nil
 }
 
-func (q *queries) InsertGroupHold(ctx context.Context, h domain.Hold, groupID uuid.UUID, position int) error {
-	_, err := q.db.Exec(ctx, "/* booking.insert_group_hold */ INSERT INTO holds (id,event_id,seat_id,user_id,status,expires_at,created_at,group_id,group_position) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)", h.ID, h.EventID, h.SeatID, h.UserID, h.Status, h.ExpiresAt, h.CreatedAt, groupID, position)
+// LockSeats берет замки в порядке id, совпадающем с обычным hold.
+// OFFSET 0 сохраняет сортировку подзапроса перед вызовом функции замка.
+func (q *queries) LockSeats(ctx context.Context, eventID uuid.UUID, ids []int64) error {
+	_, err := q.db.Exec(ctx, `/* booking.lock_seats */ SELECT pg_advisory_xact_lock(hashtext($1::text), id::int)
+ FROM (SELECT unnest($2::bigint[]) AS id ORDER BY 1 OFFSET 0) ordered`, eventID, ids)
+	if err != nil {
+		return fmt.Errorf("booking/pg: lock seats: %w", err)
+	}
+	return nil
+}
+
+// InsertGroupHolds записывает весь отрезок одним запросом с порядком мест.
+func (q *queries) InsertGroupHolds(ctx context.Context, holds []domain.Hold, groupID uuid.UUID) error {
+	if len(holds) == 0 {
+		return fmt.Errorf("booking/pg: пустая группа")
+	}
+	ids := make([]uuid.UUID, len(holds))
+	seats := make([]int64, len(holds))
+	for i, h := range holds {
+		ids[i] = h.ID
+		seats[i] = h.SeatID
+	}
+	h := holds[0]
+	_, err := q.db.Exec(ctx, `/* booking.insert_group_holds */ INSERT INTO holds
+ (id,event_id,seat_id,user_id,status,expires_at,created_at,group_id,group_position)
+ SELECT u.id,$3,u.seat,$4,$5,$6,$7,$8,u.position::int
+ FROM unnest($1::uuid[],$2::bigint[]) WITH ORDINALITY AS u(id,seat,position)`,
+		ids, seats, h.EventID, h.UserID, h.Status, h.ExpiresAt, h.CreatedAt, groupID)
 	if db.IsUniqueViolation(err, "holds_taken_uidx") || db.IsUniqueViolation(err, "uniq_active_hold") {
 		return api.ErrSeatHeld
 	}
 	if err != nil {
-		return fmt.Errorf("booking/pg: insert group hold: %w", err)
+		return fmt.Errorf("booking/pg: insert group holds: %w", err)
 	}
 	return nil
 }
