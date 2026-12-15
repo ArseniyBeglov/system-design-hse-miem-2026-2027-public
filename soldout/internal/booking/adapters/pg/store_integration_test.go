@@ -16,7 +16,10 @@ import (
 	bookingpg "github.com/nikolaysavelev/soldout/internal/booking/adapters/pg"
 	"github.com/nikolaysavelev/soldout/internal/booking/api"
 	"github.com/nikolaysavelev/soldout/internal/booking/app"
+	"github.com/nikolaysavelev/soldout/internal/booking/domain"
+	catalogpg "github.com/nikolaysavelev/soldout/internal/catalog/adapters/pg"
 	catalogapi "github.com/nikolaysavelev/soldout/internal/catalog/api"
+	catalogapp "github.com/nikolaysavelev/soldout/internal/catalog/app"
 	"github.com/nikolaysavelev/soldout/internal/platform/db"
 	queueapi "github.com/nikolaysavelev/soldout/internal/queue/api"
 )
@@ -151,6 +154,7 @@ func TestConcurrentHolds_ExactlyOneWins(t *testing.T) {
 	if _, err := svc.CreateHold(ctx, api.CreateHoldInput{EventID: eventID, SeatID: 100, UserID: uuid.New(), AdmissionToken: "ok"}); !errors.Is(err, api.ErrSeatSold) {
 		t.Fatalf("проданное место нельзя удержать: %v", err)
 	}
+	testGroupFlows(t, ctx, pool, eventID)
 	// Отсутствие токена допуска → ErrAdmissionRequired.
 	if _, err := svc.CreateHold(ctx, api.CreateHoldInput{EventID: eventID, SeatID: 101, UserID: uuid.New()}); !errors.Is(err, api.ErrAdmissionRequired) {
 		t.Fatalf("без токена ожидался ErrAdmissionRequired: %v", err)
@@ -203,3 +207,112 @@ func (fakePayment) Charge(context.Context, api.ChargeRequest) (api.ChargeResult,
 type fakeTickets struct{}
 
 func (fakeTickets) Issue(context.Context, api.IssueRequest) error { return nil }
+
+func (f fakeCatalog) GetSectorGeometry(context.Context, uuid.UUID) (catalogapi.SectorGeometry, error) {
+	return catalogapi.SectorGeometry{}, nil
+}
+
+func testGroupFlows(t *testing.T, ctx context.Context, pool *db.Pool, eventID uuid.UUID) {
+	t.Helper()
+	catalog := catalogapp.New(catalogpg.New(pool), nil, catalogapp.Options{}, nil, slog.Default())
+	store := bookingpg.New(pool)
+	svc := app.New(store, catalog, fakeQueue{}, fakePayment{}, fakeTickets{}, app.Options{HoldTTL: time.Minute, TicketPriceMinor: 100}, slog.Default())
+	sector := uuid.MustParse("30000000-0000-4000-8000-0000000003e9")
+	user := uuid.New()
+	in := api.CreateGroupInput{EventID: eventID, UserID: user, SectorID: sector, Count: 4, AdmissionToken: "ok", IdempotencyKey: "group-key"}
+	const workers = 8
+	var wg sync.WaitGroup
+	type result struct {
+		g       api.Group
+		created bool
+		err     error
+	}
+	ch := make(chan result, workers)
+	for i := 0; i < workers; i++ {
+		wg.Add(1)
+		go func() { defer wg.Done(); g, c, e := svc.CreateGroup(ctx, in); ch <- result{g, c, e} }()
+	}
+	wg.Wait()
+	close(ch)
+	var group api.Group
+	created := 0
+	for r := range ch {
+		if r.err != nil {
+			t.Fatalf("повтор группы: %v", r.err)
+		}
+		if group.ID == uuid.Nil {
+			group = r.g
+		}
+		if r.g.ID != group.ID || len(r.g.Holds) != 4 {
+			t.Fatalf("неверный повтор: %+v", r.g)
+		}
+		if r.created {
+			created++
+		}
+	}
+	if created != 1 {
+		t.Fatalf("создано %d групп", created)
+	}
+	changed := in
+	changed.Count = 3
+	if _, _, err := svc.CreateGroup(ctx, changed); !errors.Is(err, api.ErrIdempotencyConflict) {
+		t.Fatalf("конфликт ключа: %v", err)
+	}
+	if _, err := svc.CreateHold(ctx, api.CreateHoldInput{EventID: eventID, UserID: user, SeatID: 200, AdmissionToken: "ok"}); !errors.Is(err, api.ErrHoldLimit) {
+		t.Fatalf("общий лимит: %v", err)
+	}
+	ids := make([]uuid.UUID, 0, 4)
+	for _, h := range group.Holds {
+		ids = append(ids, h.ID)
+	}
+	o, _, err := svc.CreateOrder(ctx, api.CreateOrderInput{UserID: user, HoldIDs: ids, IdempotencyKey: "group-order"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	paid, err := svc.PayOrder(ctx, api.PayOrderInput{OrderID: o.ID})
+	if err != nil || paid.Status != api.OrderPaid || len(paid.SeatIDs) != 4 {
+		t.Fatalf("оплата группы: %+v %v", paid, err)
+	}
+	if err := store.InTx(ctx, func(tx app.Tx) error {
+		g := domain.Group{ID: uuid.New(), EventID: eventID, UserID: uuid.New(), SectorID: sector, Key: "rollback", Count: 2, Row: 1, First: 1}
+		if err := tx.InsertGroup(ctx, g); err != nil {
+			return err
+		}
+		h := domain.NewHold(eventID, group.Holds[0].SeatID, g.UserID, time.Now(), time.Minute)
+		return tx.InsertGroupHold(ctx, h, g.ID, 1)
+	}); !errors.Is(err, api.ErrSeatHeld) {
+		t.Fatalf("ожидался откат при занятом месте: %v", err)
+	}
+	var n int
+	if err := pool.QueryRow(ctx, "/* test.rollback */ SELECT count(*) FROM hold_groups WHERE idempotency_key='rollback'").Scan(&n); err != nil || n != 0 {
+		t.Fatalf("неполный откат: %d %v", n, err)
+	}
+
+	// Группа и обычное удержание конкурируют за лимит одного пользователя.
+	mixedUser := uuid.New()
+	errs := make(chan error, 10)
+	for i := 0; i < 10; i++ {
+		wg.Add(1)
+		go func(i int) {
+			defer wg.Done()
+			if i%2 == 0 {
+				_, _, err := svc.CreateGroup(ctx, api.CreateGroupInput{EventID: eventID, UserID: mixedUser, SectorID: sector, Count: 2, AdmissionToken: "ok", IdempotencyKey: uuid.NewString()})
+				errs <- err
+			} else {
+				_, err := svc.CreateHold(ctx, api.CreateHoldInput{EventID: eventID, UserID: mixedUser, SeatID: int64(200 + i), AdmissionToken: "ok"})
+				errs <- err
+			}
+		}(i)
+	}
+	wg.Wait()
+	close(errs)
+	for err := range errs {
+		if err != nil && !errors.Is(err, api.ErrHoldLimit) && !errors.Is(err, api.ErrSeatsUnavailable) {
+			t.Errorf("гонка: %v", err)
+		}
+	}
+	var count int
+	if err := pool.QueryRow(ctx, "/* test.mixed */ SELECT count(*) FROM holds WHERE event_id=$1 AND user_id=$2 AND status IN ('active','confirmed')", eventID, mixedUser).Scan(&count); err != nil || count > 4 || count == 0 {
+		t.Fatalf("лимит после гонки: %d %v", count, err)
+	}
+}

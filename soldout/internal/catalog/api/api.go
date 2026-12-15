@@ -117,11 +117,19 @@ var (
 	ErrValidation        = errors.New("catalog: некорректные данные")
 )
 
+// SectorGeometry — геометрия сектора без статусов бронирования.
+type SectorGeometry struct {
+	ID, VenueID uuid.UUID
+	Kind        SectorKind
+	Seats       []Seat
+}
+
 // Service — публичный сервис каталога.
 type Service interface {
 	ListEvents(ctx context.Context) ([]Event, error)
 	GetEvent(ctx context.Context, id uuid.UUID) (Event, error)
 	GetSeat(ctx context.Context, seatID int64) (Seat, error)
+	GetSectorGeometry(ctx context.Context, sectorID uuid.UUID) (SectorGeometry, error)
 	SeatMap(ctx context.Context, eventID uuid.UUID) (SeatMap, error)
 	SectorSeatMap(ctx context.Context, eventID, sectorID uuid.UUID) (SectorSeatMapResult, error)
 	CreateEvent(ctx context.Context, in CreateEventInput) (Event, error)

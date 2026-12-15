@@ -304,3 +304,20 @@ func (s *Service) OpenSales(ctx context.Context, id uuid.UUID) (api.Event, error
 
 // ErrNotSubscribed — защитная ошибка для сборки без шины.
 var ErrNotSubscribed = errors.New("catalog: подписчик проекции не подключён")
+
+// GetSectorGeometry возвращает геометрию из хранилища каталога без проекции карты.
+func (s *Service) GetSectorGeometry(ctx context.Context, id uuid.UUID) (api.SectorGeometry, error) {
+	sec, err := s.repo.GetSector(ctx, id)
+	if err != nil {
+		return api.SectorGeometry{}, err
+	}
+	seats, err := s.repo.SeatsBySector(ctx, id)
+	if err != nil {
+		return api.SectorGeometry{}, err
+	}
+	out := api.SectorGeometry{ID: sec.ID, VenueID: sec.VenueID, Kind: sec.Kind, Seats: make([]api.Seat, 0, len(seats))}
+	for _, seat := range seats {
+		out.Seats = append(out.Seats, seat.ToAPI())
+	}
+	return out, nil
+}
