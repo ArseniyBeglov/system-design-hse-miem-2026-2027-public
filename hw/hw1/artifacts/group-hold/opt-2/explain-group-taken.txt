@@ -1,0 +1,15 @@
+                                                           QUERY PLAN
+---------------------------------------------------------------------------------------------------------------------------------
+ Index Only Scan using holds_taken_uidx on holds  (cost=20.30..46.11 rows=6 width=8) (actual time=0.134..0.346 rows=828 loops=1)
+   Index Cond: ((event_id = '10000000-0000-4000-8000-000000000001'::uuid) AND (seat_id = ANY ((InitPlan 1).col1)))
+   Heap Fetches: 426
+   Buffers: shared hit=146
+   InitPlan 1
+     ->  Result  (cost=0.00..20.02 rows=1000 width=8) (actual time=0.002..0.069 rows=1000 loops=1)
+           ->  ProjectSet  (cost=0.00..5.02 rows=1000 width=4) (actual time=0.001..0.027 rows=1000 loops=1)
+                 ->  Result  (cost=0.00..0.01 rows=1 width=0) (actual time=0.000..0.000 rows=1 loops=1)
+ Planning:
+   Buffers: shared hit=258
+ Planning Time: 0.844 ms
+ Execution Time: 0.401 ms
+(12 rows)

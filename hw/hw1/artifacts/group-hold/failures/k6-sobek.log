@@ -1,0 +1,286 @@
+ Container hw1-v3-codex-k6-run-c496332021e0 Creating
+ Container hw1-v3-codex-k6-run-c496332021e0 Created
+
+         /\      Grafana   /‾‾/
+    /\  /  \     |\  __   /  /
+   /  \/    \    | |/ /  /   ‾‾\
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/
+
+     execution: local
+        script: /scripts/group-hold.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 100 max VUs, 2m0s max duration (incl. graceful stop):
+              * groups: 12.00 iterations/s for 1m30s (maxVUs: 30-100, gracefulStop: 30s)
+
+
+running (0m01.0s), 003/030 VUs, 9 complete and 0 interrupted iterations
+groups   [   1% ] 003/030 VUs  0m01.0s/1m30s  12.00 iters/s
+
+running (0m02.0s), 003/030 VUs, 21 complete and 0 interrupted iterations
+groups   [   2% ] 003/030 VUs  0m02.0s/1m30s  12.00 iters/s
+
+running (0m03.0s), 004/030 VUs, 33 complete and 0 interrupted iterations
+groups   [   3% ] 004/030 VUs  0m03.0s/1m30s  12.00 iters/s
+
+running (0m04.0s), 003/030 VUs, 45 complete and 0 interrupted iterations
+groups   [   4% ] 003/030 VUs  0m04.0s/1m30s  12.00 iters/s
+
+running (0m05.0s), 003/030 VUs, 57 complete and 0 interrupted iterations
+groups   [   6% ] 003/030 VUs  0m05.0s/1m30s  12.00 iters/s
+
+running (0m06.0s), 003/030 VUs, 69 complete and 0 interrupted iterations
+groups   [   7% ] 003/030 VUs  0m06.0s/1m30s  12.00 iters/s
+
+running (0m07.0s), 003/030 VUs, 81 complete and 0 interrupted iterations
+groups   [   8% ] 003/030 VUs  0m07.0s/1m30s  12.00 iters/s
+
+running (0m08.0s), 003/030 VUs, 93 complete and 0 interrupted iterations
+groups   [   9% ] 003/030 VUs  0m08.0s/1m30s  12.00 iters/s
+
+running (0m09.0s), 003/030 VUs, 105 complete and 0 interrupted iterations
+groups   [  10% ] 003/030 VUs  0m09.0s/1m30s  12.00 iters/s
+
+running (0m10.0s), 003/030 VUs, 117 complete and 0 interrupted iterations
+groups   [  11% ] 003/030 VUs  0m10.0s/1m30s  12.00 iters/s
+
+running (0m11.0s), 003/030 VUs, 129 complete and 0 interrupted iterations
+groups   [  12% ] 003/030 VUs  0m11.0s/1m30s  12.00 iters/s
+
+running (0m12.0s), 003/030 VUs, 141 complete and 0 interrupted iterations
+groups   [  13% ] 003/030 VUs  0m12.0s/1m30s  12.00 iters/s
+
+running (0m13.0s), 003/030 VUs, 153 complete and 0 interrupted iterations
+groups   [  14% ] 003/030 VUs  0m13.0s/1m30s  12.00 iters/s
+
+running (0m14.0s), 003/030 VUs, 165 complete and 0 interrupted iterations
+groups   [  16% ] 003/030 VUs  0m14.0s/1m30s  12.00 iters/s
+
+running (0m15.0s), 004/030 VUs, 177 complete and 0 interrupted iterations
+groups   [  17% ] 004/030 VUs  0m15.0s/1m30s  12.00 iters/s
+
+running (0m16.0s), 003/030 VUs, 189 complete and 0 interrupted iterations
+groups   [  18% ] 003/030 VUs  0m16.0s/1m30s  12.00 iters/s
+
+running (0m17.0s), 003/030 VUs, 201 complete and 0 interrupted iterations
+groups   [  19% ] 003/030 VUs  0m17.0s/1m30s  12.00 iters/s
+
+running (0m18.0s), 003/030 VUs, 213 complete and 0 interrupted iterations
+groups   [  20% ] 003/030 VUs  0m18.0s/1m30s  12.00 iters/s
+
+running (0m19.0s), 003/030 VUs, 225 complete and 0 interrupted iterations
+groups   [  21% ] 003/030 VUs  0m19.0s/1m30s  12.00 iters/s
+
+running (0m20.0s), 003/030 VUs, 237 complete and 0 interrupted iterations
+groups   [  22% ] 003/030 VUs  0m20.0s/1m30s  12.00 iters/s
+
+running (0m21.0s), 003/030 VUs, 249 complete and 0 interrupted iterations
+groups   [  23% ] 003/030 VUs  0m21.0s/1m30s  12.00 iters/s
+
+running (0m22.0s), 003/030 VUs, 261 complete and 0 interrupted iterations
+groups   [  24% ] 003/030 VUs  0m22.0s/1m30s  12.00 iters/s
+
+running (0m23.0s), 003/030 VUs, 273 complete and 0 interrupted iterations
+groups   [  26% ] 003/030 VUs  0m23.0s/1m30s  12.00 iters/s
+
+running (0m24.0s), 003/030 VUs, 285 complete and 0 interrupted iterations
+groups   [  27% ] 003/030 VUs  0m24.0s/1m30s  12.00 iters/s
+
+running (0m25.0s), 003/030 VUs, 297 complete and 0 interrupted iterations
+groups   [  28% ] 003/030 VUs  0m25.0s/1m30s  12.00 iters/s
+
+running (0m26.0s), 003/030 VUs, 309 complete and 0 interrupted iterations
+groups   [  29% ] 003/030 VUs  0m26.0s/1m30s  12.00 iters/s
+
+running (0m27.0s), 003/030 VUs, 321 complete and 0 interrupted iterations
+groups   [  30% ] 003/030 VUs  0m27.0s/1m30s  12.00 iters/s
+
+running (0m28.0s), 003/030 VUs, 333 complete and 0 interrupted iterations
+groups   [  31% ] 003/030 VUs  0m28.0s/1m30s  12.00 iters/s
+
+running (0m29.0s), 003/030 VUs, 345 complete and 0 interrupted iterations
+groups   [  32% ] 003/030 VUs  0m29.0s/1m30s  12.00 iters/s
+
+running (0m30.0s), 003/030 VUs, 357 complete and 0 interrupted iterations
+groups   [  33% ] 003/030 VUs  0m30.0s/1m30s  12.00 iters/s
+
+running (0m31.0s), 003/030 VUs, 369 complete and 0 interrupted iterations
+groups   [  34% ] 003/030 VUs  0m31.0s/1m30s  12.00 iters/s
+
+running (0m32.0s), 003/030 VUs, 381 complete and 0 interrupted iterations
+groups   [  36% ] 003/030 VUs  0m32.0s/1m30s  12.00 iters/s
+
+running (0m33.0s), 003/030 VUs, 393 complete and 0 interrupted iterations
+groups   [  37% ] 003/030 VUs  0m33.0s/1m30s  12.00 iters/s
+
+running (0m34.0s), 004/030 VUs, 405 complete and 0 interrupted iterations
+groups   [  38% ] 004/030 VUs  0m34.0s/1m30s  12.00 iters/s
+
+running (0m35.0s), 003/030 VUs, 417 complete and 0 interrupted iterations
+groups   [  39% ] 003/030 VUs  0m35.0s/1m30s  12.00 iters/s
+
+running (0m36.0s), 003/030 VUs, 429 complete and 0 interrupted iterations
+groups   [  40% ] 003/030 VUs  0m36.0s/1m30s  12.00 iters/s
+
+running (0m37.0s), 003/030 VUs, 441 complete and 0 interrupted iterations
+groups   [  41% ] 003/030 VUs  0m37.0s/1m30s  12.00 iters/s
+
+running (0m38.0s), 003/030 VUs, 453 complete and 0 interrupted iterations
+groups   [  42% ] 003/030 VUs  0m38.0s/1m30s  12.00 iters/s
+
+running (0m39.0s), 003/030 VUs, 465 complete and 0 interrupted iterations
+groups   [  43% ] 003/030 VUs  0m39.0s/1m30s  12.00 iters/s
+
+running (0m40.0s), 003/030 VUs, 477 complete and 0 interrupted iterations
+groups   [  44% ] 003/030 VUs  0m40.0s/1m30s  12.00 iters/s
+
+running (0m41.0s), 003/030 VUs, 489 complete and 0 interrupted iterations
+groups   [  46% ] 003/030 VUs  0m41.0s/1m30s  12.00 iters/s
+
+running (0m42.0s), 003/030 VUs, 501 complete and 0 interrupted iterations
+groups   [  47% ] 003/030 VUs  0m42.0s/1m30s  12.00 iters/s
+
+running (0m43.0s), 003/030 VUs, 513 complete and 0 interrupted iterations
+groups   [  48% ] 003/030 VUs  0m43.0s/1m30s  12.00 iters/s
+
+running (0m44.0s), 003/030 VUs, 525 complete and 0 interrupted iterations
+groups   [  49% ] 003/030 VUs  0m44.0s/1m30s  12.00 iters/s
+
+running (0m45.0s), 004/030 VUs, 536 complete and 0 interrupted iterations
+groups   [  50% ] 004/030 VUs  0m45.0s/1m30s  12.00 iters/s
+
+running (0m46.0s), 003/030 VUs, 549 complete and 0 interrupted iterations
+groups   [  51% ] 003/030 VUs  0m46.0s/1m30s  12.00 iters/s
+
+running (0m47.0s), 003/030 VUs, 561 complete and 0 interrupted iterations
+groups   [  52% ] 003/030 VUs  0m47.0s/1m30s  12.00 iters/s
+
+running (0m48.0s), 003/030 VUs, 573 complete and 0 interrupted iterations
+groups   [  53% ] 003/030 VUs  0m48.0s/1m30s  12.00 iters/s
+
+running (0m49.0s), 003/030 VUs, 585 complete and 0 interrupted iterations
+groups   [  54% ] 003/030 VUs  0m49.0s/1m30s  12.00 iters/s
+
+running (0m50.0s), 003/030 VUs, 597 complete and 0 interrupted iterations
+groups   [  56% ] 003/030 VUs  0m50.0s/1m30s  12.00 iters/s
+
+running (0m51.0s), 003/030 VUs, 609 complete and 0 interrupted iterations
+groups   [  57% ] 003/030 VUs  0m51.0s/1m30s  12.00 iters/s
+
+running (0m52.0s), 010/030 VUs, 614 complete and 0 interrupted iterations
+groups   [  58% ] 010/030 VUs  0m52.0s/1m30s  12.00 iters/s
+
+running (0m53.0s), 004/030 VUs, 632 complete and 0 interrupted iterations
+groups   [  59% ] 004/030 VUs  0m53.0s/1m30s  12.00 iters/s
+
+running (0m54.0s), 004/030 VUs, 644 complete and 0 interrupted iterations
+groups   [  60% ] 004/030 VUs  0m54.0s/1m30s  12.00 iters/s
+
+running (0m55.0s), 003/030 VUs, 657 complete and 0 interrupted iterations
+groups   [  61% ] 003/030 VUs  0m55.0s/1m30s  12.00 iters/s
+
+running (0m56.0s), 003/030 VUs, 669 complete and 0 interrupted iterations
+groups   [  62% ] 003/030 VUs  0m56.0s/1m30s  12.00 iters/s
+
+running (0m57.0s), 003/030 VUs, 681 complete and 0 interrupted iterations
+groups   [  63% ] 003/030 VUs  0m57.0s/1m30s  12.00 iters/s
+
+running (0m58.0s), 003/030 VUs, 693 complete and 0 interrupted iterations
+groups   [  64% ] 003/030 VUs  0m58.0s/1m30s  12.00 iters/s
+
+running (0m59.0s), 003/030 VUs, 705 complete and 0 interrupted iterations
+groups   [  66% ] 003/030 VUs  0m59.0s/1m30s  12.00 iters/s
+
+running (1m00.0s), 003/030 VUs, 717 complete and 0 interrupted iterations
+groups   [  67% ] 003/030 VUs  1m00.0s/1m30s  12.00 iters/s
+
+running (1m01.0s), 003/030 VUs, 729 complete and 0 interrupted iterations
+groups   [  68% ] 003/030 VUs  1m01.0s/1m30s  12.00 iters/s
+
+running (1m02.0s), 003/030 VUs, 741 complete and 0 interrupted iterations
+groups   [  69% ] 003/030 VUs  1m02.0s/1m30s  12.00 iters/s
+
+running (1m03.0s), 003/030 VUs, 753 complete and 0 interrupted iterations
+groups   [  70% ] 003/030 VUs  1m03.0s/1m30s  12.00 iters/s
+
+running (1m04.0s), 003/030 VUs, 765 complete and 0 interrupted iterations
+groups   [  71% ] 003/030 VUs  1m04.0s/1m30s  12.00 iters/s
+
+running (1m05.0s), 003/030 VUs, 777 complete and 0 interrupted iterations
+groups   [  72% ] 003/030 VUs  1m05.0s/1m30s  12.00 iters/s
+
+running (1m06.0s), 003/030 VUs, 789 complete and 0 interrupted iterations
+groups   [  73% ] 003/030 VUs  1m06.0s/1m30s  12.00 iters/s
+
+running (1m07.0s), 003/030 VUs, 801 complete and 0 interrupted iterations
+groups   [  74% ] 003/030 VUs  1m07.0s/1m30s  12.00 iters/s
+
+running (1m08.0s), 003/030 VUs, 813 complete and 0 interrupted iterations
+groups   [  76% ] 003/030 VUs  1m08.0s/1m30s  12.00 iters/s
+
+running (1m09.0s), 003/030 VUs, 825 complete and 0 interrupted iterations
+groups   [  77% ] 003/030 VUs  1m09.0s/1m30s  12.00 iters/s
+
+running (1m10.0s), 003/030 VUs, 837 complete and 0 interrupted iterations
+groups   [  78% ] 003/030 VUs  1m10.0s/1m30s  12.00 iters/s
+
+running (1m11.0s), 003/030 VUs, 849 complete and 0 interrupted iterations
+groups   [  79% ] 003/030 VUs  1m11.0s/1m30s  12.00 iters/s
+panic: runtime error: index out of range [16] with length 1 [recovered, repanicked]
+
+goroutine 239 [running]:
+github.com/grafana/sobek.(*Runtime).runWrapped.func1()
+	github.com/grafana/sobek@v0.0.0-20250723111835-dd8a13f0d439/runtime.go:2521 +0xe8
+panic({0x1605040?, 0x40007a8288?})
+	runtime/panic.go:783 +0x120
+github.com/grafana/sobek.(*vm).handleThrow(0x40005c7d40, {0x1605040, 0x40007a8288})
+	github.com/grafana/sobek@v0.0.0-20250723111835-dd8a13f0d439/vm.go:847 +0x370
+github.com/grafana/sobek.(*vm).try.func1()
+	github.com/grafana/sobek@v0.0.0-20250723111835-dd8a13f0d439/vm.go:866 +0x44
+panic({0x1605040?, 0x40007a8288?})
+	runtime/panic.go:783 +0x120
+github.com/grafana/sobek.(*vm).handleThrow(0x40005c7d40, {0x1605040, 0x40007a8288})
+	github.com/grafana/sobek@v0.0.0-20250723111835-dd8a13f0d439/vm.go:847 +0x370
+github.com/grafana/sobek.(*vm).runTryInner.func1()
+	github.com/grafana/sobek@v0.0.0-20250723111835-dd8a13f0d439/vm.go:889 +0x44
+panic({0x1605040?, 0x40007a8288?})
+	runtime/panic.go:783 +0x120
+github.com/grafana/sobek.(*stash).getByIdx(...)
+	github.com/grafana/sobek@v0.0.0-20250723111835-dd8a13f0d439/vm.go:496
+github.com/grafana/sobek.loadStashLex.exec(0x5c7d40?, 0x6005c7d40?)
+	github.com/grafana/sobek@v0.0.0-20250723111835-dd8a13f0d439/vm.go:3145 +0x1e8
+github.com/grafana/sobek.(*vm).run(0x40005c7d40)
+	github.com/grafana/sobek@v0.0.0-20250723111835-dd8a13f0d439/vm.go:642 +0x68
+github.com/grafana/sobek.(*vm).runTryInner(0x40005c7d40?)
+	github.com/grafana/sobek@v0.0.0-20250723111835-dd8a13f0d439/vm.go:893 +0x50
+github.com/grafana/sobek.(*baseJsFuncObject).__call(0x400074c840, {0x400100c770?, 0x1, 0x0?}, {0x0, 0x0}, {0x1ae1f40?, 0x2b01040?})
+	github.com/grafana/sobek@v0.0.0-20250723111835-dd8a13f0d439/func.go:434 +0x560
+github.com/grafana/sobek.(*baseJsFuncObject)._call(...)
+	github.com/grafana/sobek@v0.0.0-20250723111835-dd8a13f0d439/func.go:450
+github.com/grafana/sobek.(*baseJsFuncObject).call(0x0?, {{0x1ae1f40, 0x2b01040}, {0x400100c770, 0x1, 0x1}}, {0x0?, 0x0?})
+	github.com/grafana/sobek@v0.0.0-20250723111835-dd8a13f0d439/func.go:458 +0x60
+github.com/grafana/sobek.(*baseJsFuncObject).Call(...)
+	github.com/grafana/sobek@v0.0.0-20250723111835-dd8a13f0d439/func.go:390
+github.com/grafana/sobek.AssertFunction.func1.1()
+	github.com/grafana/sobek@v0.0.0-20250723111835-dd8a13f0d439/runtime.go:2481 +0x44
+github.com/grafana/sobek.(*vm).try(0x40005c7d40, 0x40016afac8)
+	github.com/grafana/sobek@v0.0.0-20250723111835-dd8a13f0d439/vm.go:870 +0x1a8
+github.com/grafana/sobek.(*Runtime).runWrapped(0x4000774c08, 0x13944e0?)
+	github.com/grafana/sobek@v0.0.0-20250723111835-dd8a13f0d439/runtime.go:2525 +0x54
+github.com/grafana/sobek.AssertFunction.func1({0x1ae1f40?, 0x2b01040?}, {0x400100c770?, 0x1?, 0x1?})
+	github.com/grafana/sobek@v0.0.0-20250723111835-dd8a13f0d439/runtime.go:2480 +0x68
+go.k6.io/k6/internal/js.(*VU).runFn.func2()
+	go.k6.io/k6/internal/js/runner.go:922 +0x3c
+go.k6.io/k6/internal/js/eventloop.(*EventLoop).Start(0x4000670b90, 0x4000ea41e0)
+	go.k6.io/k6/internal/js/eventloop/eventloop.go:179 +0x154
+go.k6.io/k6/internal/js.(*VU).runFn(0x4000a70000, {0x1ac99d8, 0x40008aa370}, 0x1, 0x40014845d0, 0x400100c750, {0x400100c770, 0x1, 0x1})
+	go.k6.io/k6/internal/js/runner.go:921 +0x1dc
+go.k6.io/k6/internal/js.(*ActiveVU).RunOnce(0x40003e7dc0)
+	go.k6.io/k6/internal/js/runner.go:854 +0x374
+go.k6.io/k6/lib/executor.ConstantArrivalRate.Run.getIterationRunner.func9({0x1ac99a0, 0x4000b50f00}, {0x1ab7760?, 0x40003e7dc0?})
+	go.k6.io/k6/lib/executor/helpers.go:108 +0x40
+go.k6.io/k6/lib/executor.(*activeVUPool).AddVU.func1()
+	go.k6.io/k6/lib/executor/ramping_arrival_rate.go:546 +0x124
+created by go.k6.io/k6/lib/executor.(*activeVUPool).AddVU in goroutine 120
+	go.k6.io/k6/lib/executor/ramping_arrival_rate.go:539 +0xd0

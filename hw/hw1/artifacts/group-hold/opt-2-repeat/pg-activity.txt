@@ -1,0 +1,5 @@
+        state        | wait_event_type | wait_event | count
+---------------------+-----------------+------------+-------
+ idle                | Client          | ClientRead |    35
+ idle in transaction |                 |            |     1
+(2 rows)

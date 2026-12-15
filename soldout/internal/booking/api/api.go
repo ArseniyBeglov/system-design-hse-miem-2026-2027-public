@@ -122,6 +122,19 @@ type CreateHoldInput struct {
 	AdmissionToken string
 }
 
+// CreateGroupInput — POST /v1/holds/group.
+type CreateGroupInput struct {
+	EventID, UserID, SectorID      uuid.UUID
+	Count                          int
+	AdmissionToken, IdempotencyKey string
+}
+
+// Group — исходный состав группы в порядке номеров мест.
+type Group struct {
+	ID    uuid.UUID `json:"id"`
+	Holds []Hold    `json:"holds"`
+}
+
 // CreateOrderInput — POST /v1/orders.
 type CreateOrderInput struct {
 	HoldIDs        []uuid.UUID
@@ -137,6 +150,10 @@ type PayOrderInput struct {
 
 // Ошибки модуля.
 var (
+	ErrGroupNotFound       = errors.New("booking: группа не найдена")
+	ErrNoSegment           = errors.New("booking: в секторе нет отрезка такой длины")
+	ErrSeatsUnavailable    = errors.New("booking: подходящие места заняты")
+	ErrInvalidSector       = errors.New("booking: сектор не подходит для группового удержания")
 	ErrSeatHeld            = errors.New("booking: место уже удержано")
 	ErrSeatSold            = errors.New("booking: место уже продано")
 	ErrSeatNotInEvent      = errors.New("booking: место не относится к площадке мероприятия")
@@ -204,6 +221,7 @@ type Service interface {
 	SeatStateReader
 	SoldCounter
 	CreateHold(ctx context.Context, in CreateHoldInput) (Hold, error)
+	CreateGroup(ctx context.Context, in CreateGroupInput) (Group, bool, error)
 	ReleaseHold(ctx context.Context, holdID uuid.UUID) error
 	GetHold(ctx context.Context, holdID uuid.UUID) (Hold, error)
 	CreateOrder(ctx context.Context, in CreateOrderInput) (Order, bool, error) // bool: true — заказ создан, false — повтор

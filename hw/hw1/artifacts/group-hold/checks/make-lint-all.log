@@ -1,0 +1,16 @@
+go vet ./...
+/Users/arseniibeglov/go/bin/go-arch-lint check --output-color=false
+module: github.com/nikolaysavelev/soldout
+linters:
+   On | Base: component imports # always on
+   On | Advanced: vendor imports # switch 'allow.depOnAnyVendor = false' (or delete) to on
+  Off | Advanced: method calls and dependency injections # switch 'allow.deepScan = true' (or delete) to on
+
+OK - No warnings found
+lint-migrations: ok
+lint-semgrep: ok (3 файлов)
+kubeconform: Summary: 12 resources found parsing stdin - Valid: 12, Invalid: 0, Errors: 0, Skipped: 0
+политики (conftest verify): 9 tests, 9 passed, 0 warnings, 0 failures, 0 exceptions, 0 skipped
+
+6 tests, 6 passed, 0 warnings, 0 failures, 0 exceptions
+lint-k8s: ok

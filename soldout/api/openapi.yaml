@@ -129,6 +129,36 @@ paths:
         "409": { description: Место занято (`seat_held`), продано (`seat_sold`) или продажи закрыты (`sales_closed`) }
         "422": { description: Лимит 4 билета (`hold_limit`), место не с этой площадки (`seat_not_in_event`), валидация }
 
+  /v1/holds/group:
+    post:
+      tags: [booking]
+      summary: Атомарно удержать соседние места в одном ряду
+      description: Повтор с тем же ключом и параметрами возвращает исходную группу.
+      parameters:
+        - { name: X-Admission-Token, in: header, required: true, schema: { type: string } }
+        - { name: Idempotency-Key, in: header, required: true, schema: { type: string, maxLength: 128 } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [event_id, user_id, sector_id, count]
+              properties:
+                event_id: { type: string, format: uuid }
+                user_id: { type: string, format: uuid }
+                sector_id: { type: string, format: uuid }
+                count: { type: integer, minimum: 1, maximum: 4 }
+      responses:
+        "200": { description: Повтор, content: { application/json: { schema: { $ref: "#/components/schemas/HoldGroup" } } } }
+        "201": { description: Создано, content: { application/json: { schema: { $ref: "#/components/schemas/HoldGroup" } } } }
+        "400": { $ref: "#/components/responses/Error" }
+        "401": { description: Нет допуска }
+        "404": { $ref: "#/components/responses/Error" }
+        "409": { description: Места заняты, продажи закрыты или ключ использован с другими параметрами }
+        "422": { description: Неверный сектор, размер, лимит или отсутствие отрезка }
+        "503": { description: Пул соединений занят }
+
   /v1/holds/{id}:
     get:
       tags: [booking]
@@ -273,6 +303,16 @@ components:
         application/json:
           schema: { $ref: "#/components/schemas/Error" }
   schemas:
+    HoldGroup:
+      type: object
+      required: [id, holds]
+      properties:
+        id: { type: string, format: uuid }
+        holds:
+          type: array
+          minItems: 1
+          maxItems: 4
+          items: { $ref: "#/components/schemas/Hold" }
     Error:
       type: object
       properties:

@@ -68,14 +68,15 @@ type Options struct {
 
 // Service — реализация api.Service.
 type Service struct {
-	repo    Repository
-	cache   Cache
-	opts    Options
-	cm      CacheMetrics
-	logger  *slog.Logger
-	sf      singleflight.Group
-	seats   sync.Map // sectorID → []domain.Seat: то же для сборки карты (1 000 строк не читаются из БД на каждый промах)
-	refresh singleflight.Group
+	repo     Repository
+	cache    Cache
+	opts     Options
+	cm       CacheMetrics
+	logger   *slog.Logger
+	sf       singleflight.Group
+	geometry sync.Map // неизменяемые DTO геометрии сектора
+	seats    sync.Map // sectorID → []domain.Seat: то же для сборки карты (1 000 строк не читаются из БД на каждый промах)
+	refresh  singleflight.Group
 }
 
 // New собирает сервис. cache может быть nil (без кэша).
@@ -304,3 +305,33 @@ func (s *Service) OpenSales(ctx context.Context, id uuid.UUID) (api.Event, error
 
 // ErrNotSubscribed — защитная ошибка для сборки без шины.
 var ErrNotSubscribed = errors.New("catalog: подписчик проекции не подключён")
+
+// GetSectorGeometry возвращает геометрию из хранилища каталога без проекции карты.
+func (s *Service) GetSectorGeometry(ctx context.Context, id uuid.UUID) (api.SectorGeometry, error) {
+	if v, ok := s.geometry.Load(id); ok {
+		return v.(api.SectorGeometry), nil
+	}
+	result, err, _ := s.sf.Do("geometry:"+id.String(), func() (any, error) {
+		if v, ok := s.geometry.Load(id); ok {
+			return v, nil
+		}
+		sec, err := s.repo.GetSector(ctx, id)
+		if err != nil {
+			return nil, err
+		}
+		seats, err := s.sectorSeats(ctx, id)
+		if err != nil {
+			return nil, err
+		}
+		out := api.SectorGeometry{ID: sec.ID, VenueID: sec.VenueID, Kind: sec.Kind, Seats: make([]api.Seat, 0, len(seats))}
+		for _, seat := range seats {
+			out.Seats = append(out.Seats, seat.ToAPI())
+		}
+		s.geometry.Store(id, out)
+		return out, nil
+	})
+	if err != nil {
+		return api.SectorGeometry{}, err
+	}
+	return result.(api.SectorGeometry), nil
+}

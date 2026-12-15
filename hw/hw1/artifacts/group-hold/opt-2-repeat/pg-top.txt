@@ -1,0 +1,13 @@
+ calls | total_ms | mean_ms |  rows  | hit_pct |                                                query
+-------+----------+---------+--------+---------+------------------------------------------------------------------------------------------------------
+  4752 |   2075.9 |    0.44 |   4752 |   100.0 | /* catalog.bump_sector_version */ INSERT INTO catalog_sector_version (event_id, sector_id, version,
+  1074 |    173.2 |    0.16 |   2364 |   100.0 | /* booking.insert_group_holds */ INSERT INTO holds (id,event_id,seat_id,user_id,status,expires_at,cr
+  4752 |    165.7 |    0.03 |   4752 |   100.0 | /* catalog.projection_upsert */ INSERT INTO catalog_seat_state (event_id, seat_id, sector_id, state,
+  3240 |    148.2 |    0.05 |   3240 |   100.0 | /* booking.get_order */ SELECT o.id, o.event_id, o.user_id, o.status, o.amount::text, o.idempotency_
+  2376 |    142.7 |    0.06 |   2376 |   100.0 | /* booking.update_hold */ UPDATE holds SET status = $2, expires_at = $3 WHERE id = $1
+  2376 |    133.7 |    0.06 |   2376 |   100.0 | /* booking.insert_order_item */ INSERT INTO order_items (order_id, hold_id) VALUES ($1, $2)
+  1080 |    124.1 |    0.11 | 338768 |   100.0 | /* booking.taken_seats */ SELECT seat_id FROM holds WHERE event_id=$1 AND seat_id=ANY($2) AND status
+  2376 |    103.5 |    0.04 |   2376 |   100.0 | /* ticketing.insert */ INSERT INTO tickets (id, order_id, event_id, seat_id, code, issued_at) VALUES
+  4752 |     89.7 |    0.02 |   4752 |   100.0 | /* catalog.seat_sector */ SELECT sector_id FROM seats WHERE id = $1
+  1080 |     62.6 |    0.06 |   1080 |   100.0 | /* payment.insert */ INSERT INTO payments (id, order_id, status, psp_ref, idempotency_key, created_a
+(10 rows)

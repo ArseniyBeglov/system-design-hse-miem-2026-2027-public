@@ -1,0 +1,38 @@
+File: soldout
+Build ID: b7d53914bdc9bc62affb1aedf57225b08c76ee64
+Type: cpu
+Time: 2026-12-15 14:06:08 MSK
+Duration: 20s, Total samples = 1.31s ( 6.55%)
+Showing nodes accounting for 0.90s, 68.70% of 1.31s total
+Showing top 30 nodes out of 441
+      flat  flat%   sum%        cum   cum%
+     0.33s 25.19% 25.19%      0.33s 25.19%  internal/runtime/syscall/linux.Syscall6
+     0.15s 11.45% 36.64%      0.15s 11.45%  runtime.futex
+     0.03s  2.29% 38.93%      0.03s  2.29%  runtime.memmove
+     0.02s  1.53% 40.46%      0.02s  1.53%  context.value
+     0.02s  1.53% 41.98%      0.02s  1.53%  go.opentelemetry.io/otel/exporters/otlp/otlptrace/internal/tracetransform.KeyValues
+     0.02s  1.53% 43.51%      0.08s  6.11%  go.opentelemetry.io/otel/sdk/trace.(*batchSpanProcessor).enqueueDrop
+     0.02s  1.53% 45.04%      0.02s  1.53%  go.opentelemetry.io/otel/sdk/trace.dedupAttr
+     0.02s  1.53% 46.56%      0.02s  1.53%  internal/poll.(*pollDesc).prepare
+     0.02s  1.53% 48.09%      0.02s  1.53%  runtime.(*itabTableType).find
+     0.02s  1.53% 49.62%      0.02s  1.53%  runtime.(*mspan).writeHeapBitsSmall
+     0.02s  1.53% 51.15%      0.04s  3.05%  runtime.(*timers).check
+     0.02s  1.53% 52.67%      0.07s  5.34%  runtime.mallocgc
+     0.02s  1.53% 54.20%      0.02s  1.53%  runtime.pcvalue
+     0.02s  1.53% 55.73%      0.02s  1.53%  runtime.write1
+     0.02s  1.53% 57.25%      0.02s  1.53%  time.Time.appendFormat
+     0.01s  0.76% 58.02%      0.03s  2.29%  context.(*valueCtx).Value
+     0.01s  0.76% 58.78%      0.03s  2.29%  context.parentCancelCtx
+     0.01s  0.76% 59.54%      0.03s  2.29%  encoding/json/v2.makeStructArshaler.func2
+     0.01s  0.76% 60.31%      0.01s  0.76%  fmt.(*fmt).pad
+     0.01s  0.76% 61.07%      0.01s  0.76%  github.com/felixge/httpsnoop.(*rwState).doHeader
+     0.01s  0.76% 61.83%      0.02s  1.53%  github.com/felixge/httpsnoop.Wrap
+     0.01s  0.76% 62.60%      0.08s  6.11%  github.com/jackc/pgx/v5.(*Conn).BeginTx
+     0.01s  0.76% 63.36%      0.01s  0.76%  github.com/jackc/pgx/v5/internal/stmtcache.(*LRUCache).RemoveInvalidated
+     0.01s  0.76% 64.12%      0.03s  2.29%  github.com/jackc/pgx/v5/pgconn.(*PgConn).execExtendedPrefix
+     0.01s  0.76% 64.89%      0.01s  0.76%  github.com/jackc/pgx/v5/pgproto3.(*CommandComplete).Decode
+     0.01s  0.76% 65.65%      0.01s  0.76%  github.com/jackc/pgx/v5/pgproto3.(*DataRow).Decode
+     0.01s  0.76% 66.41%      0.22s 16.79%  github.com/jackc/pgx/v5/pgproto3.(*Frontend).Flush
+     0.01s  0.76% 67.18%      0.02s  1.53%  github.com/jackc/pgx/v5/pgtype.(*Map).planScan
+     0.01s  0.76% 67.94%      0.01s  0.76%  github.com/jackc/pgx/v5/pgtype.(*timeWrapper).ScanTimestamptz
+     0.01s  0.76% 68.70%      0.05s  3.82%  github.com/nikolaysavelev/soldout/internal/payment/app.(*Service).Charge

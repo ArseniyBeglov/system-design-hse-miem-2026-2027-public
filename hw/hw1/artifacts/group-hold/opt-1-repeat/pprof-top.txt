@@ -1,0 +1,38 @@
+File: soldout
+Build ID: b7d53914bdc9bc62affb1aedf57225b08c76ee64
+Type: cpu
+Time: 2026-12-15 14:17:08 MSK
+Duration: 20s, Total samples = 1.38s ( 6.90%)
+Showing nodes accounting for 0.96s, 69.57% of 1.38s total
+Showing top 30 nodes out of 441
+      flat  flat%   sum%        cum   cum%
+     0.35s 25.36% 25.36%      0.35s 25.36%  internal/runtime/syscall/linux.Syscall6
+     0.18s 13.04% 38.41%      0.18s 13.04%  runtime.futex
+     0.03s  2.17% 40.58%      0.14s 10.14%  github.com/jackc/pgx/v5/pgproto3.(*Frontend).Receive
+     0.03s  2.17% 42.75%      0.03s  2.17%  runtime.nanotime (inline)
+     0.02s  1.45% 44.20%      0.03s  2.17%  encoding/json/v2.makeStructArshaler.func2
+     0.02s  1.45% 45.65%      0.04s  2.90%  github.com/jackc/pgx/v5/pgconn/ctxwatch.(*ContextWatcher).Unwatch
+     0.02s  1.45% 47.10%      0.02s  1.45%  github.com/jackc/pgx/v5/pgconn/ctxwatch.(*ContextWatcher).Watch
+     0.02s  1.45% 48.55%      0.02s  1.45%  github.com/jackc/pgx/v5/pgtype.(*ArrayCodec).PlanScan
+     0.02s  1.45% 50.00%      0.02s  1.45%  net/textproto.CanonicalMIMEHeaderKey
+     0.02s  1.45% 51.45%      0.23s 16.67%  runtime.findRunnable
+     0.02s  1.45% 52.90%      0.02s  1.45%  runtime.memclrNoHeapPointers
+     0.02s  1.45% 54.35%      0.02s  1.45%  runtime.pcvalue
+     0.02s  1.45% 55.80%      0.02s  1.45%  runtime.scanObject
+     0.02s  1.45% 57.25%      0.02s  1.45%  runtime.tryDeferToSpanScan
+     0.02s  1.45% 58.70%      0.02s  1.45%  runtime.write1
+     0.01s  0.72% 59.42%      0.01s  0.72%  context.(*valueCtx).Done
+     0.01s  0.72% 60.14%      0.01s  0.72%  fmt.newPrinter
+     0.01s  0.72% 60.87%      0.14s 10.14%  github.com/jackc/pgx/v5.(*Conn).Query
+     0.01s  0.72% 61.59%      0.01s  0.72%  github.com/jackc/pgx/v5.(*Conn).exec.func1
+     0.01s  0.72% 62.32%      0.04s  2.90%  github.com/jackc/pgx/v5.(*baseRows).Scan
+     0.01s  0.72% 63.04%      0.13s  9.42%  github.com/jackc/pgx/v5/pgconn.(*PgConn).flushWithPotentialWriteReadDeadlock
+     0.01s  0.72% 63.77%      0.01s  0.72%  github.com/jackc/pgx/v5/pgconn.(*ResultReader).NextRow
+     0.01s  0.72% 64.49%      0.11s  7.97%  github.com/jackc/pgx/v5/pgconn/internal/bgreader.(*BGReader).Read
+     0.01s  0.72% 65.22%      0.03s  2.17%  github.com/jackc/pgx/v5/pgtype.(*Map).planEncodeDepth
+     0.01s  0.72% 65.94%      0.01s  0.72%  github.com/jackc/pgx/v5/pgtype.TryWrapBuiltinTypeScanPlan
+     0.01s  0.72% 66.67%      0.01s  0.72%  github.com/jackc/pgx/v5/pgtype.TryWrapStructScanPlan
+     0.01s  0.72% 67.39%      0.01s  0.72%  github.com/jackc/pgx/v5/pgtype.encodePlanTimestamptzCodecBinary.Encode
+     0.01s  0.72% 68.12%      0.33s 23.91%  github.com/nikolaysavelev/soldout/internal/booking/app.(*Service).payOrder
+     0.01s  0.72% 68.84%      0.07s  5.07%  github.com/nikolaysavelev/soldout/internal/payment/adapters/pg.(*Repo).Insert
+     0.01s  0.72% 69.57%      0.04s  2.90%  github.com/nikolaysavelev/soldout/internal/platform/db.(*queryTracer).TraceQueryEnd

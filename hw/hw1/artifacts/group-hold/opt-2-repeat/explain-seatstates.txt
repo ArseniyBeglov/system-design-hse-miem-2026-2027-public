@@ -1,0 +1,11 @@
+                                                       QUERY PLAN
+-------------------------------------------------------------------------------------------------------------------------
+ Seq Scan on holds  (cost=0.00..88.55 rows=1505 width=17) (actual time=0.006..0.247 rows=1429 loops=1)
+   Filter: ((status = ANY ('{active,confirmed}'::text[])) AND (event_id = '10000000-0000-4000-8000-000000000001'::uuid))
+   Rows Removed by Filter: 947
+   Buffers: shared hit=51
+ Planning:
+   Buffers: shared hit=220
+ Planning Time: 0.601 ms
+ Execution Time: 0.290 ms
+(8 rows)

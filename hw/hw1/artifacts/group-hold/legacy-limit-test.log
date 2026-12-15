@@ -1,0 +1,35 @@
+=== RUN   TestConcurrentHolds_ExactlyOneWins
+2026/12/15 14:36:18 github.com/testcontainers/testcontainers-go - Connected to docker:
+  Server Version: 29.7.2
+  API Version: 1.55
+  Operating System: Docker Desktop
+  Total Memory: 7933 MB
+  Labels:
+    com.docker.desktop.address=unix:///Users/arseniibeglov/Library/Containers/com.docker.docker/Data/docker-cli.sock
+  Testcontainers for Go Version: v0.44.0
+  Resolved Docker Host: unix:///Users/arseniibeglov/.docker/run/docker.sock
+  Resolved Docker Socket Path: /var/run/docker.sock
+  Test SessionID: cca11efea09eba6b1e6bb01a603f7d35579b67ba7a95342a5308e56aa259e042
+  Test ProcessID: 6f50cfad-e449-4cfb-b6bd-1a895746bda0
+2026/12/15 14:36:18 🐳 Creating container for image postgres:17-alpine
+2026/12/15 14:36:19 🐳 Creating container for image testcontainers/ryuk:0.14.0
+2026/12/15 14:36:19 ✅ Container created: 895d87bee00a
+2026/12/15 14:36:19 🐳 Starting container: 895d87bee00a
+2026/12/15 14:36:19 ✅ Container started: 895d87bee00a
+2026/12/15 14:36:19 ⏳ Waiting for container id 895d87bee00a image: testcontainers/ryuk:0.14.0. Waiting for: all of: [log message "Started", port 8080/tcp to be listening]
+2026/12/15 14:36:19 Shell not found in container
+2026/12/15 14:36:19 🔔 Container is ready: 895d87bee00a
+2026/12/15 14:36:19 ✅ Container created: 7962e47f60cb
+2026/12/15 14:36:19 🐳 Starting container: 7962e47f60cb
+2026/12/15 14:36:19 ✅ Container started: 7962e47f60cb
+2026/12/15 14:36:19 ⏳ Waiting for container id 7962e47f60cb image: postgres:17-alpine. Waiting for: all of: [log message "database system is ready to accept connections" (occurrence: 2)]
+2026/12/15 14:36:19 🔔 Container is ready: 7962e47f60cb
+2026/12/15 14:36:20 INFO миграции применены version=23 dirty=false
+    store_integration_test.go:157: lesson-5: оба чтения 3, итог 5 при лимите 4
+2026/12/15 14:36:20 🐳 Stopping container: 7962e47f60cb
+2026/12/15 14:36:20 ✅ Container stopped: 7962e47f60cb
+2026/12/15 14:36:20 🐳 Terminating container: 7962e47f60cb
+2026/12/15 14:36:20 🚫 Container terminated: 7962e47f60cb
+--- PASS: TestConcurrentHolds_ExactlyOneWins (1.51s)
+PASS
+ok  	github.com/nikolaysavelev/soldout/internal/booking/adapters/pg	1.971s

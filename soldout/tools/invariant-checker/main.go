@@ -59,6 +59,26 @@ var invariantI6 = invariant{"I6", "проекция карты (catalog_seat_sta
 			SELECT h.event_id, h.seat_id, CASE h.status WHEN 'confirmed' THEN 'sold' ELSE 'held' END
 			FROM holds h WHERE h.status IN ('active','confirmed')) extra)`}
 
+// I7 проверяет исходный состав групп, включая освобождённые удержания.
+// Диагностика объединяет факты двух владельцев для проверки геометрии.
+var invariantI7 = invariant{"I7", "состав группы соответствует ожидаемому отрезку", `
+ SELECT count(*) FROM (
+  SELECT g.id FROM hold_groups g
+  LEFT JOIN holds h ON h.group_id=g.id
+  LEFT JOIN seats s ON s.id=h.seat_id
+  LEFT JOIN sectors sec ON sec.id=s.sector_id
+  LEFT JOIN events e ON e.id=g.event_id
+  GROUP BY g.id
+  HAVING count(h.id) <> g.expected_count OR
+   coalesce(bool_or(h.id IS NOT NULL AND (
+    h.event_id IS DISTINCT FROM g.event_id OR h.user_id IS DISTINCT FROM g.user_id OR
+    s.sector_id IS DISTINCT FROM g.sector_id OR s.row_no IS DISTINCT FROM g.row_no OR
+    s.seat_no IS DISTINCT FROM (g.first_seat_no+h.group_position-1) OR
+    h.group_position IS NULL OR h.group_position > g.expected_count OR sec.kind IS DISTINCT FROM 'seated' OR
+    sec.venue_id IS DISTINCT FROM e.venue_id
+   )), false)
+ ) bad`}
+
 // I5 через агрегат и hash join: коррелированный подзапрос по payload->>'order_id' без индекса квадратичен
 // и после checkout-storm (10 000+ заказов) упирается в statement_timeout.
 var invariantI5 = invariant{"I5", "каждому paid заказу — ровно одна notification (с занятия 3)", `
@@ -88,7 +108,7 @@ func main() {
 	}
 	defer pool.Close()
 
-	checks := invariants
+	checks := append(append([]invariant(nil), invariants...), invariantI7)
 	if *withI6 {
 		checks = append(checks, invariantI6)
 	}
@@ -97,12 +117,12 @@ func main() {
 	}
 
 	tw := tabwriter.NewWriter(os.Stdout, 0, 4, 2, ' ', 0)
-	fmt.Fprintln(tw, "ID\tИнвариант\tНарушений\tСтатус")
+	_, _ = fmt.Fprintln(tw, "ID\tИнвариант\tНарушений\tСтатус")
 	violations := 0
 	for _, inv := range checks {
 		var n int64
 		if err := pool.QueryRow(ctx, "/* invariants."+inv.id+" */ "+inv.sql).Scan(&n); err != nil {
-			fmt.Fprintf(tw, "%s\t%s\t-\tОШИБКА: %v\n", inv.id, inv.name, err)
+			_, _ = fmt.Fprintf(tw, "%s\t%s\t-\tОШИБКА: %v\n", inv.id, inv.name, err)
 			violations++
 			continue
 		}
@@ -111,21 +131,24 @@ func main() {
 			status = "НАРУШЕН"
 			violations++
 		}
-		fmt.Fprintf(tw, "%s\t%s\t%d\t%s\n", inv.id, inv.name, n, status)
+		_, _ = fmt.Fprintf(tw, "%s\t%s\t%d\t%s\n", inv.id, inv.name, n, status)
 	}
-	tw.Flush()
+	if err := tw.Flush(); err != nil {
+		fmt.Fprintln(os.Stderr, "вывод инвариантов:", err)
+		os.Exit(2)
+	}
 
-	var stats struct{ holds, confirmed, orders, paid, tickets int64 }
+	var stats struct{ holds, confirmed, orders, paid, tickets, groups int64 }
 	statsErr := pool.QueryRow(ctx, `/* invariants.stats */ SELECT
 		(SELECT count(*) FROM holds WHERE status = 'active'),
 		(SELECT count(*) FROM holds WHERE status = 'confirmed'),
 		(SELECT count(*) FROM orders),
 		(SELECT count(*) FROM orders WHERE status = 'paid'),
-		(SELECT count(*) FROM tickets)`).Scan(&stats.holds, &stats.confirmed, &stats.orders, &stats.paid, &stats.tickets)
+		(SELECT count(*) FROM tickets), (SELECT count(*) FROM hold_groups)`).Scan(&stats.holds, &stats.confirmed, &stats.orders, &stats.paid, &stats.tickets, &stats.groups)
 	if statsErr != nil {
 		fmt.Printf("\nстатистика недоступна: %v\n", statsErr)
 	} else {
-		fmt.Printf("\nactive holds=%d confirmed holds=%d orders=%d paid=%d tickets=%d\n", stats.holds, stats.confirmed, stats.orders, stats.paid, stats.tickets)
+		fmt.Printf("\nactive holds=%d confirmed holds=%d orders=%d paid=%d tickets=%d groups=%d\n", stats.holds, stats.confirmed, stats.orders, stats.paid, stats.tickets, stats.groups)
 	}
 
 	if violations > 0 {

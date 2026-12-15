@@ -1,0 +1,9 @@
+hw1-v3-codex-k6-run-b2ade7cf4361 2.17% 30.81MiB / 7.748GiB
+hw1-v3-codex-soldout-1 8.71% 32.78MiB / 512MiB
+hw1-v3-codex-notifier-1 2.16% 31.65MiB / 128MiB
+hw1-v3-codex-pgbouncer-1 4.04% 9.996MiB / 7.748GiB
+hw1-v3-codex-otel-collector-1 0.61% 135.5MiB / 384MiB
+hw1-v3-codex-tempo-1 0.64% 876.3MiB / 1.5GiB
+hw1-v3-codex-mailgw-1 1.77% 13.62MiB / 64MiB
+hw1-v3-codex-postgres-1 11.05% 162.6MiB / 512MiB
+hw1-v3-codex-valkey-1 1.51% 23.92MiB / 7.748GiB
